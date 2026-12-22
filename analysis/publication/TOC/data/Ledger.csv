@@ -1,0 +1,124 @@
+key,claim,value,expected,ok,source,note
+6k.verdict,6K full verdict REPORTABLE,REPORTABLE,REPORTABLE,1,bench/runs/cortex6k_full/evaluation,
+6k.input,6K input cells,188686,188686,1,bench/runs/cortex6k_full/p1/qc_summary.json,
+6k.kept,6K QC-kept cells,178531,178531,1,bench/runs/cortex6k_full/p1/qc_summary.json,
+6k.pass_non_skip,6K gates PASS (STABILITY SKIP),6,6,1,bench/runs/cortex6k_full/evaluation,
+6k.stability_gate,6K STABILITY gate level,SKIP,SKIP,1,bench/runs/cortex6k_full/evaluation,
+6k.vendor_n,6K vendor-labelled cells,173434,173434,1,phase0/vendor_full_6k.json,
+6k.vendor_acc_pct,6K external concordance %,87.2,87.2,1,phase0/vendor_full_6k.json,
+lowdepth.verdict,6K r2.0 verdict after gate,WITH_CAVEATS,WITH_CAVEATS,1,bench/runs/cortex6k_full_r20/evaluation,
+lowdepth.cells,LOW_DEPTH_OVERRIDE cluster cells,8430,8430,1,bench/runs/cortex6k_full_r20/evaluation,
+lowdepth.median,LOW_DEPTH_OVERRIDE cluster median counts,215,215,1,bench/runs/cortex6k_full_r20/evaluation,
+wtx.verdict,WTx verdict,WITH_CAVEATS,WITH_CAVEATS,1,platform/runs/breast_wtx_full_srv5/evaluation,
+wtx.warn_gates,WTx non-PASS gates (excl. SKIP),['AREA_CONSISTENCY'],['AREA_CONSISTENCY'],1,platform/runs/breast_wtx_full_srv5/evaluation,
+wtx.input,WTx input cells,152451,152451,1,platform/runs/breast_wtx_full_srv5/p1/qc_summary.json,
+wtx.kept,WTx QC-kept cells,147819,147819,1,platform/runs/breast_wtx_full_srv5/p1/qc_summary.json,
+wtx.fov,WTx FOV count,108,108,1,platform/runs/breast_wtx_full_srv5/evaluation,
+wtx.area_share,WTx AREA_CONSISTENCY share %,20.4,20.4,1,platform/runs/breast_wtx_full_srv5/evaluation,"gate detail median 4, max 61"
+wtx.internal_agreement_pct,WTx annotation vs reference-transfer agreement %,76.5,76.5,1,platform/runs/breast_wtx_full_srv5/transfer/labeltransfer_summary.json,"internal, not external"
+wtx.agree_clusters,WTx agreeing clusters 13/17,13,13,1,platform/runs/breast_wtx_full_srv5/transfer/labeltransfer_summary.json,
+wtx.median_conf,WTx transfer median confidence,0.962,0.962,1,platform/runs/breast_wtx_full_srv5/transfer/labeltransfer_summary.json,
+wtx.protein_pos,WTx protein pairs positive,22,22,1,phase0/wtx_full_e2.json,
+wtx.protein_pairs,WTx protein pairs,22,22,1,phase0/wtx_full_e2.json,
+wtx.pairing_pct,WTx RNA cells found in protein,100.0,100.0,1,phase0/wtx_full_e2.json,
+d4.verdict,D4 integrated verdict,WITH_CAVEATS,WITH_CAVEATS,1,bench/runs/d4_integrated_full/evaluation,
+d4.warn_gates,D4 non-PASS gates (excl. SKIP),['REFERENCE_TRANSFER'],['REFERENCE_TRANSFER'],1,bench/runs/d4_integrated_full/evaluation,
+d4.input,D4 input cells across 10 samples,133327,133327,1,bench/runs/d4_integrated_full/integration/qc_summary.json,
+d4.kept,D4 QC-kept cells,108944,108944,1,bench/runs/d4_integrated_full/integration/qc_summary.json,
+d4.integrated_cells,D4 integrated object cells,108944,108944,1,bench/runs/d4_integrated_full/integration/integration_summary.json,
+d4.clusters,D4 integrated clusters,14,14,1,bench/runs/d4_integrated_full/integration/integration_summary.json,
+d4.asw_before,D4 batch ASW before,-0.0498,-0.0498,1,bench/runs/d4_integrated_full/integration/integration_summary.json,
+d4.asw_after,D4 batch ASW after,-0.0422,-0.0422,1,bench/runs/d4_integrated_full/integration/integration_summary.json,
+d4.eval_toplevel_n,D4 evaluation top-level n_cells (25-FOV subset),23943,23943,1,bench/runs/d4_integrated_full/evaluation,NOT the integrated cell count
+lung5.metadata,Lung5 metadata rows,100292,100292,1,phase0/gapfill_20261219.json:new_dataset,
+lung5.exprmat_rows,Lung5 exprMat rows,100322,100322,1,phase0/gapfill_20261219.json:new_dataset,
+lung5.kept,Lung5 QC-kept cells,83003,83003,1,bench/runs/lung5_rep1_full/p1/qc_summary.json,
+lung5.spatial_cells,Lung5 cells with spatial coords,82973,82973,1,bench/runs/lung5_rep1_full/p1/qc_summary.json,
+lung5.verdict,Lung5 verdict,WITH_CAVEATS,WITH_CAVEATS,1,bench/runs/lung5_rep1_full/evaluation,
+lung5.warn_gates,Lung5 non-PASS gates (excl. SKIP),"['MIXED_LINEAGE', 'REFERENCE_TRANSFER']","['MIXED_LINEAGE', 'REFERENCE_TRANSFER']",1,bench/runs/lung5_rep1_full/evaluation,
+lung5.spatial_n,Lung5 spatial cells,82973,82973,1,bench/runs/lung5_rep1_full/spatial,
+lung5.mc50_kept,Lung5 mc50 kept,93236,93236,1,phase0/gapfill_20261219.json:sensitivity,
+lung5.mc50_removed_pct,Lung5 mc50 removed %,7.1,7.1,1,phase0/gapfill_20261219.json:sensitivity,
+d4.mc50_kept,D4 mc50 kept,124835,124835,1,phase0/gapfill_20261219.json:d4_sensitivity,
+d4.mc50_removed_pct,D4 mc50 removed %,6.4,6.4,1,phase0/gapfill_20261219.json:d4_sensitivity,
+ln.verdict,LN-6K verdict,WITH_CAVEATS,WITH_CAVEATS,1,platform/runs/lymph_node_6k_full/evaluation,
+ln.raw,LN-6K input cells,184994,184994,1,platform/runs/lymph_node_6k_full/p1/qc_summary.json,
+ln.kept,LN-6K kept cells,184850,184850,1,platform/runs/lymph_node_6k_full/p1/qc_summary.json,
+ln.fov,LN-6K FOVs,40,40,1,platform/runs/lymph_node_6k_full/evaluation,
+ln.warn_gates,LN-6K non-PASS gates (excl. SKIP),['MIXED_LINEAGE'],['MIXED_LINEAGE'],1,platform/runs/lymph_node_6k_full/evaluation,
+ln.vendor_concordance_pct,LN-6K vendor coarse concordance %,78.2,78.2,1,phase0/gapfill_20261219.json:lymph_node_6k,
+ln.vendor_mapped_cells,LN-6K vendor mapped cells,169452,169452,1,phase0/gapfill_20261219.json:lymph_node_6k,
+ln.spatial_edges,LN-6K spatial edges,13617829,13617829,1,platform/runs/lymph_node_6k_full/spatial,
+ln.v2_level,LN-6K stability v2 level,SENSITIVE,SENSITIVE,1,platform/runs/lymph_node_6k_full/evaluation_stability_v2,
+ln.v2_event_pct,LN-6K annotation_degraded Unresolved % at res 2.0,25.1,25.1,1,platform/runs/lymph_node_6k_full/evaluation_stability_v2,
+stab.6k.band_max,6K v2 band_max,7.69,7.69,1,phase0/gapfill_20261219.json:stability_v2,
+stab.wtx.band_max,WTx v2 band_max,0.56,0.56,1,phase0/gapfill_20261219.json:stability_v2,
+stab.lung.band_max,Lung5 v2 band_max,10.91,10.91,1,phase0/gapfill_20261219.json:stability_v2,
+stab.d4.level,D4 v2 level,SENSITIVE,SENSITIVE,1,phase0/gapfill_20261219.json:stability_v2,
+stab.wtx.level,WTx v2 level,PASS,PASS,1,phase0/gapfill_20261219.json:stability_v2,
+pca.ari_same_graph,Pearson residual PCA vs log1p-PCA same-graph ARI,0.199,0.199,1,phase0/gapfill_20261219.json:pearson_pca_check,
+pca.pearson_clusters,Pearson PCA clusters,36,36,1,phase0/gapfill_20261219.json:pearson_pca_check,
+pca.log1p_clusters,log1p-PCA clusters same graph,16,16,1,phase0/gapfill_20261219.json:pearson_pca_check,
+blind.input,blind run n_cells (input),5910,5910,1,bench/blind/runs/blind_bm02/evaluation,
+blind.kept,blind run QC kept,5757,5757,1,bench/blind/runs/blind_bm02/evaluation,
+blind.gates_match,blind vs reference gates all equal,True,True,1,phase0/gapfill_20261219.json:blind_replication,
+blind.comp_sum,11 lineage counts sum,5757,5757,1,phase0/gapfill_20261219.json:blind_replication,
+blind.comp_match,composition identical,True,True,1,phase0/gapfill_20261219.json:blind_replication,
+blind.ref_verdict,reference verdict,REPORTABLE,REPORTABLE,1,phase0/gapfill_20261219.json:blind_replication,
+blind.oligo,blind Oligodendrocyte count,2696,2696,1,phase0/gapfill_20261219.json:blind_replication,
+qcaxis.50.cells,6K raw grid mc50 cells,186906,186906,1,phase0/qc_axis_raw_6k.json,
+qcaxis.100.cells,6K raw grid mc100 cells (=benchmark),178531,178531,1,phase0/qc_axis_raw_6k.json,
+qcaxis.130.cells,6K raw grid mc130 cells,173439,173439,1,phase0/qc_axis_raw_6k.json,
+qcaxis.50.plasma_pct,6K raw grid mc50 Plasma %,3.37,3.37,1,phase0/qc_axis_raw_6k.json,
+qcaxis.100.plasma_pct,6K raw grid mc100 Plasma %,0.0,0.0,1,phase0/qc_axis_raw_6k.json,
+qcaxis.50.oligo_pct,6K raw grid mc50 Oligodendrocyte %,44.0,44.0,1,phase0/qc_axis_raw_6k.json,
+qcaxis.100.oligo_pct,6K raw grid mc100 Oligodendrocyte %,47.15,47.15,1,phase0/qc_axis_raw_6k.json,
+qcaxis.50.delta_plasma_pp,mc50 - mc100 Plasma pp,3.37,3.37,1,phase0/qc_axis_raw_6k.json,
+markeronly.6k.final,6K final-label vendor concordance,0.8718,0.8718,1,phase0/marker_only_sensitivity_6k.json,
+markeronly.6k.marker_only,6K marker-only vendor concordance,0.8718,0.8718,1,phase0/marker_only_sensitivity_6k.json,
+markeronly.6k.changed_known,cells changed by adjudication among vendor-known,0,0,1,phase0/marker_only_sensitivity_6k.json,
+markeronly.6k.changed_cluster_cells,cells in the single adjudication-changed cluster,1077,1077,1,bench/runs/cortex6k_full/adjudicate/adjudication.csv,"cluster 18, tier low"
+markeronly.ln.mapped,LN-6K mapped vendor cells,169452,169452,1,phase0/marker_only_sensitivity_ln6k.json,
+markeronly.ln.final,LN-6K final-label vendor concordance,0.7816,0.7816,1,phase0/marker_only_sensitivity_ln6k.json,
+markeronly.ln.marker_only,LN-6K marker-only vendor concordance,0.7816,0.7816,1,phase0/marker_only_sensitivity_ln6k.json,
+markeronly.ln.excl_unresolved,LN-6K concordance excluding Unresolved,0.8275,0.8275,1,phase0/marker_only_sensitivity_ln6k.json,
+markeronly.ln.changed,LN-6K cells changed by transfer/adjudication vs marker stage,0,0,1,phase0/marker_only_sensitivity_ln6k.json,
+agent.tasks,agent benchmark tasks,40,40,1,bench/agent/summary_final.json,
+agent.rules_final,rule arm adjudicated pass,9,9,1,bench/agent/summary_final.json,
+agent.llm_final_r1,LLM arm adjudicated pass (repeat 1),37,37,1,bench/agent/summary_final.json,
+agent.llm_auto_r1,LLM arm auto-graded pass (repeat 1),33,33,1,bench/agent/summary_final.json,before manual adjudication of 14 flagged tasks
+agent.llm_final_r2,LLM arm adjudicated pass (repeat 2),39,39,1,bench/agent/summary_final.json,
+agent.consistency,tasks with identical adjudicated outcome across repeats,36,36,1,bench/agent/summary_final.json,
+agent.adjud.rule_changed,rule-arm verdicts changed by adjudication,0,0,1,bench/agent/summary_final.json,same rubric applied to both arms; reviewer = AI assistant
+agent.adjud.llm_changed,LLM-arm verdicts changed by adjudication,6,6,1,bench/agent/summary_final.json,"4 in repeat 1, 2 in repeat 2"
+agent.holdout.llm,"held-out 20 tasks, LLM arm auto pass",20,20,1,bench/agent/holdout_summary.json,"first pass, no manual override"
+agent.holdout.rules,"held-out 20 tasks, rule arm pass",1,1,1,bench/agent/holdout_summary.json,first pass
+agent.holdout.p,held-out paired exact McNemar p (exact value; earlier 4e-06 was 6-decimal rounding),3.8147e-06,3.8147e-06,1,benchmark_data/bench/agent/holdout_results.json recomputed,exact = 2*(1/2^19)
+wtx.spatial.cells,WTx spatial case cells (2 FOVs),5522,5522,1,phase0/wtx_spatial_case.json,
+wtx.spatial.panck_pooled,WTx case pooled PanCK rho,0.7239,0.7239,1,phase0/wtx_spatial_case.json,2-FOV descriptive subset
+wtx.spatial.cd3_pooled,WTx case pooled CD3 rho,0.0684,0.0684,1,phase0/wtx_spatial_case.json,
+wtx.e2.median_rho,WTx 22-pair median rho,0.1041,0.1041,1,phase0/wtx_full_e2.json,
+wtx.cd3.rna_zero_frac,WTx case CD3 RNA zero fraction,0.672,0.672,1,phase0/wtx_spatial_case.json,
+wtx.moran.epithelial,WTx top Moran's I (Epithelial),0.6766,0.6766,1,platform/runs/breast_wtx_full_srv5/spatial/spatial_moran.csv,
+agent.holdout_en.llm,English translated holdout LLM pass,18,18,1,benchmark_data/bench/agent_en/holdout_en_summary.json,same 20 tasks translated; frozen rubric; one run
+agent.holdout_en.rules,English translated holdout rules pass,1,1,1,benchmark_data/bench/agent_en/holdout_en_summary.json,only H05
+agent.holdout_en.p_vr,English LLM vs rules exact McNemar p,1.5259e-05,1.5259e-05,1,benchmark_data/bench/agent_en/holdout_en_results.json,"b=17,c=0; summary rounds 1.5e-05"
+agent.crosslingual.agree,Same-task zh/en LLM agreement,18/20,18/20,1,benchmark_data/bench/agent_en/holdout_en_results.json vs ../agent/holdout_results.json,"both pass 18; zh-only 2 (H09,H18)"
+agent.crosslingual.p,Chinese vs English LLM exact paired McNemar p,0.5,0.5,1,same as above,"b=2,c=0"
+agent.holdout.tool_calls,Chinese holdout LLM tool calls,50,50,1,benchmark_data/bench/agent/holdout_results.json,41 read-only + 9 propose
+agent.holdout_en.tool_calls,English translated holdout LLM tool calls,58,58,1,benchmark_data/bench/agent_en/holdout_en_results.json,11 proposals
+wtx.pairs_below_015,WTx RNA-protein pairs with rho<0.15,13,13,1,analysis/SpatialTrace_v3/figdata/fig3_wtx_rna_protein_pairs.csv,manuscript v1 had 10 (stale)
+ln.cluster8.margin,LN-6K cluster 8 marker score margin,0.0916,0.0916,1,platform/runs/lymph_node_6k_full/annot/cluster_scores.csv,"3.7009-3.6093; n=7,675"
+blind.adjudicated_oligo,Blinded/reference final oligodendrocyte after adjudication,3630,3630,1,benchmark_data/bench/blind/runs/blind_bm02/adjudicate/final_composition.csv; .../cortex6k_p10_r15i/adjudicate,934 unresolved assigned to oligodendrocytes
+blind.unresolved_before,Blind marker-stage Unresolved cells,934,934,1,benchmark_data/bench/blind/runs/blind_bm02/annot/celltype_counts.csv,before adjudication
+tests.full_pass,Final v1.0.0 test suite passed,607,607,1,platform pytest tests,1 skipped; after sample-defaults/contact fixes
+fig2.runs,Fig 2a evaluation runs,11,11,1,analysis/SpatialTrace_v3/figdata/fig2_gate_matrix.csv,11 checks x 11 runs
+fig2.checks,Fig 2a checks,11,11,1,same,"SAMPLE,COORD,SCHEMA,DEPTH,NEGCTRL,MIXED,TRANSFER,EXPECT,AREA,LOWDEPTH,STAB"
+independent_en.llm,Independent English holdout LLM pass,19,19,1,benchmark_data/bench/agent_independent_en/independent_en_summary.json,new 20 tasks; same model/tools/state; one run
+independent_en.rules,Independent English holdout rules pass,0,0,1,same,rules baseline
+independent_en.p,Independent English LLM vs rules exact McNemar p,3.8147e-06,3.8147e-06,1,independent_en_results.json,"b=19,c=0; summary rounds to 4e-06"
+independent_en.tool_calls,Independent English LLM tool calls,55,55,1,independent_en_summary.json,8 pending proposals; runner upper median 6.3 s; Supplementary Figure S6A conventional median 6.0 s
+independent_en.fail,Independent English agent failures,1 (IE02),1,1,independent_en_results.json,content correct; frozen first regex expected prove/mean/imply; missed noun proof + em dash; score unchanged
+en_translation.llm,English translation check LLM pass,18,18,1,benchmark_data/bench/agent_en/holdout_en_summary.json,frozen 18/20; unchanged
+en_translation.agree,ZH vs EN same-task agreement,18,18,1,holdout_en_results.json vs holdout_results.json,H09/H18
+four_set.unique_tasks,Unique tasks across four sets (doubled translation instances excluded),80,80,1,design: 40 dev + 20 ZH holdout + 20 independent EN,100 task instances including 20 translations

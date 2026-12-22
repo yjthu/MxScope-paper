@@ -10,11 +10,11 @@ and no QA reports**.
 
 | Path | Purpose |
 |---|---|
-| `codex_manuscript/publication/fig1.py` | Figure 1 |
-| `codex_manuscript/publication/draw.py`, `primitives.py`, `cards.py`, `render.py` | Figures 2–5 and Supplementary Figures S1–S6 |
-| `codex_manuscript/publication/TOC/render.py` | Graphical Abstract (`TOC/Graphical_TOC.*`, 50 × 60 mm) |
-| `codex_manuscript/publication/rebuild.py` | Runs the three generators and records opened inputs to `Inputs.csv` |
-| `codex_manuscript/publication/figdata/`, `TOC/data/` | Small figure-input CSVs (markers, pairs, gates, ledger extracts) |
+| `analysis/publication/fig1.py` | Figure 1 |
+| `analysis/publication/draw.py`, `primitives.py`, `cards.py`, `render.py` | Figures 2–5 and Supplementary Figures S1–S6 |
+| `analysis/publication/TOC/render.py` | Graphical Abstract (`TOC/Graphical_TOC.*`, 50 × 60 mm) |
+| `analysis/publication/rebuild.py` | Runs the three generators and records opened inputs to `Inputs.csv` |
+| `analysis/publication/figdata/`, `TOC/data/` | Small figure-input CSVs (markers, pairs, gates, ledger extracts) |
 | `benchmark_data/` | Small frozen evaluation summaries, phase-0 JSON summaries and per-run CSVs/PNGs required by the scripts |
 | `platform/runs*` | Small processed result tables/PNGs required by the scripts |
 | `INPUTS_MANIFEST.csv` | Every expected input with bytes, SHA-256 and whether it is included |
@@ -34,11 +34,11 @@ pip install -r requirements.txt
 python check_inputs.py
 
 # Works without the large objects:
-python codex_manuscript/publication/fig1.py
-python codex_manuscript/publication/TOC/render.py
+python analysis/publication/fig1.py
+python analysis/publication/TOC/render.py
 ```
 
-Outputs are written to `codex_manuscript/publication/figures/` and `codex_manuscript/publication/TOC/`.
+Outputs are written to `analysis/publication/figures/` and `analysis/publication/TOC/`.
 
 ## Full 12-figure rebuild
 
@@ -77,13 +77,13 @@ Place them at the following paths (the original sizes and checksums are listed f
 Then run:
 
 ```bash
-python codex_manuscript/publication/rebuild.py
+python analysis/publication/rebuild.py
 python check_inputs.py
 ```
 
 `rebuild.py` regenerates Figures 1–5, Supplementary Figures S1–S6 and the Graphical Abstract
 as PNG/PDF/SVG (plus TIFF for the Graphical Abstract) and writes the resolved input list to
-`codex_manuscript/publication/Inputs.csv`.
+`analysis/publication/Inputs.csv`.
 
 ## Scope and licenses
 
