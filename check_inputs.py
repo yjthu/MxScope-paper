@@ -10,7 +10,14 @@ missing, bad, ok = [], [], 0
 for r in rows:
     p = root / r["expected_path"]
     if r["included"].startswith("no"):
-        missing.append((r["expected_path"], int(r["bytes"]), r["sha256"]))
+        if p.exists():
+            if p.stat().st_size != int(r["bytes"]) or hashlib.sha256(p.read_bytes()).hexdigest() != r["sha256"]:
+                bad.append((r["expected_path"], "size/sha256"))
+            else:
+                ok += 1
+                print("large input OK:", r["expected_path"])
+        else:
+            missing.append((r["expected_path"], int(r["bytes"]), r["sha256"]))
         continue
     if not p.exists():
         bad.append((r["expected_path"], "missing"))

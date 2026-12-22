@@ -43,9 +43,30 @@ Outputs are written to `codex_manuscript/BiB/figures/` and `codex_manuscript/BiB
 ## Full 12-figure rebuild
 
 Four processed `.h5ad` objects are too large for a regular git repository (~1.15 GB total;
-GitHub rejects files >100 MB) and are **not** stored here. Obtain them from the full results
-archive (Zenodo/OSF record linked in the manuscript Data and Code Availability) and place
-them at:
+GitHub rejects files >100 MB) and are **not** stored here. They are the `annot` stage outputs
+of the MxScope v1.0.0 pipeline on the public Bruker CosMx **Human Frontal Cortex FFPE 6K**
+dataset (6,278 genes + 344 controls; 392 FOVs, 188,686 input cells). How to regenerate them:
+
+1. Install MxScope v1.0.0 (installer or source release) and register the 6K cortex folder
+   (`S3_exprMat_file.csv.gz`, `S3_metadata_file.csv.gz`, `S3_fov_positions_file.csv.gz`);
+   `segmentation.mode = provided`, `integration.enabled = false`.
+2. Create the four runs below and execute `ingest → reader → qc → cluster → annotate`
+   (`code/cosmx_annotate.py` writes `annot/adata_annotated.h5ad` at the end of annotation).
+3. Copy each `annot/adata_annotated.h5ad` to the matching expected path under
+   `benchmark_data/runs/<run>/annot/`; `python check_inputs.py` then verifies size and SHA-256.
+
+| Run | Data | QC (`min_counts` / `min_genes` / `max_pct_ctrl`) | `cluster.resolution` | `n_hvg` / `n_pcs` | Retained cells |
+|---|---|---|---:|---:|---:|
+| `cortex6k_full` | 6K cortex, all 392 FOVs | 100 / 20 / 5.0 | 1.5 | 2000 / 30 | 178,531 |
+| `cortex6k_full_r20` | 6K cortex, all 392 FOVs | 100 / 20 / 5.0 | 2.0 | 2000 / 30 | 178,531 |
+| `cortex6k_p10_r08b` | 6K cortex, 10-FOV subset | 100 / 20 / 5.0 | 0.8 | 2000 / 30 | 5,757 |
+| `cortex6k_p10_r15i` | 6K cortex, 10-FOV subset | 100 / 20 / 5.0 | 1.5 | 2000 / 30 | 5,757 |
+
+All runs use `random_seed = 0`, annotation by marker scoring with CellTypist transfer and
+adjudication defaults (`species = human`, `tissue = brain`). The full objects are used by
+`draw.py` (stability panels); the 10-FOV objects by `render.py` (Supplementary Figure S2).
+They can also be taken from the full results archive (link in the manuscript Data and Code
+Availability) and placed at:
 
 | Expected path | Size | SHA-256 |
 |---|---:|---|
