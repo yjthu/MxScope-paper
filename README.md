@@ -1,4 +1,4 @@
-# MxScope figure reproduction (code + minimal inputs)
+# MxScope-paper: figure reproduction (code + minimal inputs)
 
 Clean, GitHub-sized package for regenerating the publication figures of
 **MxScope: an AI-assisted platform for automated, self-auditing analysis of CosMx spatial
