@@ -65,8 +65,7 @@ dataset (6,278 genes + 344 controls; 392 FOVs, 188,686 input cells). How to rege
 All runs use `random_seed = 0`, annotation by marker scoring with CellTypist transfer and
 adjudication defaults (`species = human`, `tissue = brain`). The full objects are used by
 `draw.py` (stability panels); the 10-FOV objects by `render.py` (Supplementary Figure S2).
-They can also be taken from the full results archive (link in the manuscript Data and Code
-Availability) and placed at:
+Place them at the following paths (the original sizes and checksums are listed for verification):
 
 | Expected path | Size | SHA-256 |
 |---|---:|---|
@@ -90,7 +89,7 @@ as PNG/PDF/SVG (plus TIFF for the Graphical Abstract) and writes the resolved in
 
 - This is a **results-level figure reproduction** repository, not a rerun of CosMx decoding,
   segmentation, clustering or the language-model agent.
-- Demo data are from public Zenodo records and Bruker CosMx open datasets; cite them as listed
-  in the manuscript and release `DATA-SOURCES.md`.
+- Demo data are public datasets listed in the manuscript and release `DATA-SOURCES.md`; cite them
+  accordingly.
 - Code is GPL-3.0-or-later (see `LICENSE`). Figures and data retain the terms of their
   original sources.
