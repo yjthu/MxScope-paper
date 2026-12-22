@@ -1,0 +1,4 @@
+dataset,label_kind,metric,value,n
+6K cortex,vendor independent labels,coarse concordance,87.2,173434
+Human lymph node 6K,vendor independent labels,coarse concordance,78.2,169452
+WTx breast,reference transfer (internal),internal agreement,76.5,147819

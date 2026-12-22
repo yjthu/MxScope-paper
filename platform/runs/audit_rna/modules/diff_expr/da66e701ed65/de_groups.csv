@@ -1,0 +1,5 @@
+group,n_cells,n_sig_up,n_sig_down,n_tested,top_up,top_down
+Myeloid,3340,3,2,210,"CD68, ITGAM, CSF1R","KRT18, KRT8"
+Epithelial,3179,8,1,215,"KRT8, KRT18, CDH1, CRYAB, ACP5",CD68
+T_NK,2118,6,0,210,"CD2, NKG7, CD3D, CD3G, CD3E",—
+Proliferating,1948,11,0,222,"TOP2A, STMN1, BIRC5, MKI67, H4C3",—

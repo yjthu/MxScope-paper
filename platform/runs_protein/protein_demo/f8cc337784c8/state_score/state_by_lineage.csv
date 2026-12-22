@@ -1,0 +1,10 @@
+label,score:M2-like macrophage,score:M1-like macrophage,score:Exhausted T (≥3 of 4),score:Proliferating,score:Cytotoxic T
+Adipocyte,-0.357,-0.233,-0.056,0.115,-0.151
+Endothelial,-0.243,-0.317,-0.195,-0.179,-0.139
+Epithelial,-0.055,-0.065,-0.456,-0.438,-0.321
+Myeloid,0.198,-0.1,-0.246,-0.323,-0.307
+Proliferating,0.864,0.481,0.872,1.003,0.658
+Stromal,-0.054,-0.128,-0.016,-0.086,-0.093
+T cell,-0.126,-0.153,-0.083,-0.28,2.191
+Tumor,0.209,0.252,-0.329,-0.342,-0.059
+Unresolved,-0.173,-0.177,0.008,-0.133,-0.027

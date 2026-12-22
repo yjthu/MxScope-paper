@@ -1,0 +1,11 @@
+rna,Adipocyte,B cell,Endothelial,Epithelial,NK,Plasma,Proliferating,Stromal,T cell,Unresolved
+B,10,184,22,134,41,9,93,70,91,275
+Endothelial,24,33,228,125,27,6,47,90,61,181
+Epithelial,16,10,2,415,149,0,497,56,64,1206
+Fibroblast,24,101,63,13,31,35,7,524,147,318
+Myeloid,16,47,22,99,33,23,57,124,257,293
+Plasma,14,27,13,123,35,119,75,82,65,235
+Proliferating,81,30,38,202,76,8,207,191,118,475
+SmoothMuscle_Pericyte,20,38,104,71,45,15,45,185,72,206
+T_NK,20,50,16,106,38,12,81,73,272,269
+Unassigned,71,38,27,125,19,8,31,138,113,231

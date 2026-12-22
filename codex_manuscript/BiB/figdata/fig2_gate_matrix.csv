@@ -1,0 +1,12 @@
+label,run,verdict,SAMPLE,COORD,SCHEMA,DEPTH,NEGCTRL,MIXED,TRANSFER,EXPECT,AREA,LOWDEPTH,STAB
+Clean 6K slice (r 1.5),cortex6k_p10_r15i,REPORTABLE,PASS,PASS,PASS,PASS,PASS,—,PASS,—,—,—,SKIP
+F1 Low resolution (r 0.8),cortex6k_p10_r08b,WITH_CAVEATS,PASS,PASS,PASS,PASS,PASS,WARN,—,—,—,—,SKIP
+F1c  Expected lineage absent,cortex6k_p10_r08_expect,WITH_CAVEATS,PASS,PASS,PASS,PASS,PASS,WARN,PASS,WARN,—,—,SKIP
+F2  Mismatched atlas,cortex6k_p10_wrongatlas3,WITH_CAVEATS,PASS,PASS,PASS,PASS,PASS,—,WARN,—,—,—,SKIP
+F3  Shallow sequencing,k6_p10_r15,WITH_CAVEATS,UNKNOWN,PASS,PASS,WARN,PASS,—,—,—,—,—,SKIP
+F4  Low-confidence transfer,breast_wtx_p10_r05b,WITH_CAVEATS,PASS,PASS,PASS,PASS,PASS,—,WARN,—,WARN,—,SKIP
+F5  Negative-control injection,@platform/f5_regional_k6_p10_run,WITH_CAVEATS,PASS,PASS,PASS,WARN,WARN,—,WARN,—,—,—,SKIP
+D1  Kidney tumour 6,@platform/k6_full_srv3,WITH_CAVEATS,PASS,PASS,PASS,PASS,WARN,—,WARN,—,—,—,SKIP
+D1  Kidney tumour 14,@platform/k14_full_srv2,WITH_CAVEATS,PASS,PASS,PASS,PASS,WARN,—,PASS,—,—,—,SKIP
+LN-6K stress set,@platform/lymph_node_6k_full,WITH_CAVEATS,PASS,PASS,PASS,PASS,PASS,WARN,PASS,—,—,—,SKIP
+6K r 2.0 + low-depth gate,cortex6k_full_r20,WITH_CAVEATS,PASS,PASS,PASS,PASS,PASS,—,PASS,—,—,WARN,SKIP

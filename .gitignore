@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+codex_manuscript/BiB/figures/
+codex_manuscript/BiB/TOC/Graphical_TOC.*
+codex_manuscript/BiB/Inputs.csv
+# large processed objects supplied separately
+benchmark_data/runs/**/adata_annotated.h5ad

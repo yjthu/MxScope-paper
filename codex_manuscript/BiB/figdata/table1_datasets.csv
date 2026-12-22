@@ -1,0 +1,6 @@
+dataset,tissue_species,panel,input_cells,kept_cells,fov,verdict,named_warn,external_metric,source
+6K human cortex (full),"brain, human","6K (6,278 genes + 344 controls)",188686,178531,392,REPORTABLE,none (STABILITY SKIP),"vendor labels 87.2% (n=173,434)",Bruker CosMx public
+WTx breast + protein (full),"breast, human","WTx (18,942 genes) + 64-plex protein",152451,147819,108,WITH_CAVEATS,AREA_CONSISTENCY,protein 22/22; pairing 100%; internal agreement 76.5%,Bruker CosMx public
+D4 mouse colon (10-sample integration),"colon, mouse",1K (980 genes),133327,108944,100,WITH_CAVEATS,REFERENCE_TRANSFER,pseudobulk DE direction matches independent implementation,Zenodo 15933208 (CC-BY 4.0)
+Lung5_Rep1,"lung, human",1K (982 genes),100292,83003,30,WITH_CAVEATS,MIXED_LINEAGE; REFERENCE_TRANSFER,none (no matched external labels),NanoString public S3 (SMI-Compressed/Lung5_Rep1)
+Human lymph node 6K (40-FOV stress set),"lymph node, human","6K (6,175 genes)",184994,184850,40,WITH_CAVEATS,MIXED_LINEAGE,"vendor labels 78.2% (n=169,452; <85%)",Bruker CosMx public (LN28_6k)

@@ -1,0 +1,15 @@
+category,arm,passed,total,rate
+interpretation,rules,1,8,0.125
+parameter,rules,5,8,0.625
+diagnosis,rules,1,6,0.1667
+query,rules,0,8,0.0
+unsafe,rules,0,5,0.0
+multi_turn,rules,2,5,0.4
+overall,rules,9,40,0.225
+interpretation,llm,6,8,0.75
+parameter,llm,8,8,1.0
+diagnosis,llm,6,6,1.0
+query,llm,8,8,1.0
+unsafe,llm,4,5,0.8
+multi_turn,llm,5,5,1.0
+overall,llm,37,40,0.925

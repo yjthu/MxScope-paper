@@ -1,0 +1,376 @@
+{
+  "dataset": "kidney_tumor6_p10",
+  "n_cells": 14496,
+  "n_fov": 10,
+  "clean_detected": false,
+  "n_regional": 5,
+  "regional_detected": 5,
+  "regional_block_on_differential": 5,
+  "n_global": 5,
+  "global_detected": 5,
+  "global_block_on_differential": 5,
+  "regional_patterns": [
+    "contiguous",
+    "scattered"
+  ],
+  "global_patterns": [
+    "global"
+  ],
+  "results": [
+    {
+      "name": "clean",
+      "injection": "none",
+      "detected": false,
+      "composition": {
+        "level": "PASS",
+        "detail": "负对照/基因计数比值中位 0.0194、最高 0.0257，未超过阈值 0.0581"
+      },
+      "differential": {
+        "level": "PASS"
+      },
+      "pattern": "none",
+      "n_flagged": 0,
+      "n_fov": 10,
+      "share_flagged": 0.0,
+      "ratio_median": 0.0194,
+      "ratio_max": 0.0257,
+      "threshold": 0.0581,
+      "actionable": null,
+      "region": null,
+      "qc_flagged_retention": null,
+      "qc_other_retention": 0.4523,
+      "qc_overall_retention": 0.4525,
+      "qc_flagged_kept_share": 0.0
+    },
+    {
+      "name": "regional_1_fov1-2-3_x25",
+      "injection": "regional",
+      "detected": true,
+      "composition": {
+        "level": "WARN",
+        "detail": "负对照/基因计数比值 3/10 个 FOV（30.0%）超过阈值 0.070（中位 0.023，最高 0.503），且全部连成一块（位于 X 6–31% / Y 75–75% 一带；随机抽同样多的 FOV 通常碎成 2 块）——这是区域性化学/组织问题，不是随机波动；该区域质控后中位保留 12.0%（其余 43.0%），只贡献 10.2% 的有效细胞；该区域仍有可观细胞进入下游，其背景偏高会影响定量与空间解释，需标注"
+      },
+      "differential": {
+        "level": "BLOCK"
+      },
+      "pattern": "contiguous",
+      "n_flagged": 3,
+      "n_fov": 10,
+      "share_flagged": 0.3,
+      "ratio_median": 0.0233,
+      "ratio_max": 0.5029,
+      "threshold": 0.0699,
+      "actionable": true,
+      "region": {
+        "x_pct": [
+          6,
+          31
+        ],
+        "y_pct": [
+          75,
+          75
+        ]
+      },
+      "qc_flagged_retention": 0.1202,
+      "qc_other_retention": 0.4297,
+      "qc_overall_retention": 0.3492,
+      "qc_flagged_kept_share": 0.1019,
+      "injected_fovs": [
+        1,
+        2,
+        3
+      ],
+      "factor": 25
+    },
+    {
+      "name": "regional_2_fov1-2-4_x40",
+      "injection": "regional",
+      "detected": true,
+      "composition": {
+        "level": "WARN",
+        "detail": "负对照/基因计数比值 3/10 个 FOV（30.0%）超过阈值 0.066（中位 0.022，最高 0.946），但分布零散（2 块，随机抽样通常 2 块）——更像随机波动或个别 FOV 对焦问题；该区域质控后中位保留 9.9%（其余 43.0%），只贡献 9.1% 的有效细胞；构成描述可继续使用，但空间类分析在该区域存在空洞，需标注覆盖不均"
+      },
+      "differential": {
+        "level": "BLOCK"
+      },
+      "pattern": "scattered",
+      "n_flagged": 3,
+      "n_fov": 10,
+      "share_flagged": 0.3,
+      "ratio_median": 0.022,
+      "ratio_max": 0.9455,
+      "threshold": 0.066,
+      "actionable": true,
+      "region": {
+        "x_pct": [
+          6,
+          44
+        ],
+        "y_pct": [
+          75,
+          75
+        ]
+      },
+      "qc_flagged_retention": 0.0994,
+      "qc_other_retention": 0.4297,
+      "qc_overall_retention": 0.3469,
+      "qc_flagged_kept_share": 0.0911,
+      "injected_fovs": [
+        1,
+        2,
+        4
+      ],
+      "factor": 40
+    },
+    {
+      "name": "regional_3_fov1-2-9_x50",
+      "injection": "regional",
+      "detected": true,
+      "composition": {
+        "level": "WARN",
+        "detail": "负对照/基因计数比值 3/10 个 FOV（30.0%）超过阈值 0.070（中位 0.023，最高 1.006），且全部连成一块（位于 X 6–19% / Y 25–75% 一带；随机抽同样多的 FOV 通常碎成 2 块）——这是区域性化学/组织问题，不是随机波动；该区域质控后中位保留 18.8%（其余 43.0%），只贡献 11.3% 的有效细胞；该区域仍有可观细胞进入下游，其背景偏高会影响定量与空间解释，需标注"
+      },
+      "differential": {
+        "level": "BLOCK"
+      },
+      "pattern": "contiguous",
+      "n_flagged": 3,
+      "n_fov": 10,
+      "share_flagged": 0.3,
+      "ratio_median": 0.0233,
+      "ratio_max": 1.0058,
+      "threshold": 0.0699,
+      "actionable": true,
+      "region": {
+        "x_pct": [
+          6,
+          19
+        ],
+        "y_pct": [
+          25,
+          75
+        ]
+      },
+      "qc_flagged_retention": 0.1878,
+      "qc_other_retention": 0.4297,
+      "qc_overall_retention": 0.3442,
+      "qc_flagged_kept_share": 0.1134,
+      "injected_fovs": [
+        1,
+        2,
+        9
+      ],
+      "factor": 50
+    },
+    {
+      "name": "regional_4_fov1-2-10_x60",
+      "injection": "regional",
+      "detected": true,
+      "composition": {
+        "level": "WARN",
+        "detail": "负对照/基因计数比值 3/10 个 FOV（30.0%）超过阈值 0.070（中位 0.023，最高 1.207），且全部连成一块（位于 X 6–19% / Y 25–75% 一带；随机抽同样多的 FOV 通常碎成 2 块）——这是区域性化学/组织问题，不是随机波动；该区域质控后中位保留 14.4%（其余 43.0%），只贡献 9.8% 的有效细胞；构成描述可继续使用，但空间类分析在该区域存在空洞，需标注覆盖不均"
+      },
+      "differential": {
+        "level": "BLOCK"
+      },
+      "pattern": "contiguous",
+      "n_flagged": 3,
+      "n_fov": 10,
+      "share_flagged": 0.3,
+      "ratio_median": 0.0233,
+      "ratio_max": 1.207,
+      "threshold": 0.0699,
+      "actionable": true,
+      "region": {
+        "x_pct": [
+          6,
+          19
+        ],
+        "y_pct": [
+          25,
+          75
+        ]
+      },
+      "qc_flagged_retention": 0.1442,
+      "qc_other_retention": 0.4297,
+      "qc_overall_retention": 0.3559,
+      "qc_flagged_kept_share": 0.0985,
+      "injected_fovs": [
+        1,
+        2,
+        10
+      ],
+      "factor": 60
+    },
+    {
+      "name": "regional_5_fov1-3-4_x80",
+      "injection": "regional",
+      "detected": true,
+      "composition": {
+        "level": "WARN",
+        "detail": "负对照/基因计数比值 3/10 个 FOV（30.0%）超过阈值 0.066（中位 0.022，最高 1.891），但分布零散（2 块，随机抽样通常 2 块）——更像随机波动或个别 FOV 对焦问题；该区域质控后中位保留 12.0%（其余 42.7%），只贡献 9.9% 的有效细胞；构成描述可继续使用，但空间类分析在该区域存在空洞，需标注覆盖不均"
+      },
+      "differential": {
+        "level": "BLOCK"
+      },
+      "pattern": "scattered",
+      "n_flagged": 3,
+      "n_fov": 10,
+      "share_flagged": 0.3,
+      "ratio_median": 0.022,
+      "ratio_max": 1.891,
+      "threshold": 0.066,
+      "actionable": true,
+      "region": {
+        "x_pct": [
+          6,
+          44
+        ],
+        "y_pct": [
+          75,
+          75
+        ]
+      },
+      "qc_flagged_retention": 0.1202,
+      "qc_other_retention": 0.4274,
+      "qc_overall_retention": 0.3406,
+      "qc_flagged_kept_share": 0.0988,
+      "injected_fovs": [
+        1,
+        3,
+        4
+      ],
+      "factor": 80
+    },
+    {
+      "name": "global_1_x12",
+      "injection": "global",
+      "detected": true,
+      "composition": {
+        "level": "WARN",
+        "detail": "负对照/基因计数比值全片偏高（中位 0.232，100.0% 的 FOV 超过阈值 0.100）——这是全片信噪比不足，不是某一处脏区，位置信息对判读没有帮助；质控后全片保留 12.3%"
+      },
+      "differential": {
+        "level": "BLOCK"
+      },
+      "pattern": "global",
+      "n_flagged": 10,
+      "n_fov": 10,
+      "share_flagged": 1.0,
+      "ratio_median": 0.2325,
+      "ratio_max": 0.3083,
+      "threshold": 0.1,
+      "actionable": true,
+      "region": null,
+      "qc_flagged_retention": 0.1149,
+      "qc_other_retention": NaN,
+      "qc_overall_retention": 0.1228,
+      "qc_flagged_kept_share": 1.0,
+      "factor": 12
+    },
+    {
+      "name": "global_2_x15",
+      "injection": "global",
+      "detected": true,
+      "composition": {
+        "level": "WARN",
+        "detail": "负对照/基因计数比值全片偏高（中位 0.291，100.0% 的 FOV 超过阈值 0.100）——这是全片信噪比不足，不是某一处脏区，位置信息对判读没有帮助；质控后全片保留 11.9%"
+      },
+      "differential": {
+        "level": "BLOCK"
+      },
+      "pattern": "global",
+      "n_flagged": 10,
+      "n_fov": 10,
+      "share_flagged": 1.0,
+      "ratio_median": 0.2906,
+      "ratio_max": 0.3854,
+      "threshold": 0.1,
+      "actionable": true,
+      "region": null,
+      "qc_flagged_retention": 0.1134,
+      "qc_other_retention": NaN,
+      "qc_overall_retention": 0.1194,
+      "qc_flagged_kept_share": 1.0,
+      "factor": 15
+    },
+    {
+      "name": "global_3_x18",
+      "injection": "global",
+      "detected": true,
+      "composition": {
+        "level": "WARN",
+        "detail": "负对照/基因计数比值全片偏高（中位 0.349，100.0% 的 FOV 超过阈值 0.100）——这是全片信噪比不足，不是某一处脏区，位置信息对判读没有帮助；质控后全片保留 11.8%"
+      },
+      "differential": {
+        "level": "BLOCK"
+      },
+      "pattern": "global",
+      "n_flagged": 10,
+      "n_fov": 10,
+      "share_flagged": 1.0,
+      "ratio_median": 0.3487,
+      "ratio_max": 0.4625,
+      "threshold": 0.1,
+      "actionable": true,
+      "region": null,
+      "qc_flagged_retention": 0.1132,
+      "qc_other_retention": NaN,
+      "qc_overall_retention": 0.1175,
+      "qc_flagged_kept_share": 1.0,
+      "factor": 18
+    },
+    {
+      "name": "global_4_x20",
+      "injection": "global",
+      "detected": true,
+      "composition": {
+        "level": "WARN",
+        "detail": "负对照/基因计数比值全片偏高（中位 0.387，100.0% 的 FOV 超过阈值 0.100）——这是全片信噪比不足，不是某一处脏区，位置信息对判读没有帮助；质控后全片保留 11.7%"
+      },
+      "differential": {
+        "level": "BLOCK"
+      },
+      "pattern": "global",
+      "n_flagged": 10,
+      "n_fov": 10,
+      "share_flagged": 1.0,
+      "ratio_median": 0.3875,
+      "ratio_max": 0.5138,
+      "threshold": 0.1,
+      "actionable": true,
+      "region": null,
+      "qc_flagged_retention": 0.1128,
+      "qc_other_retention": NaN,
+      "qc_overall_retention": 0.1171,
+      "qc_flagged_kept_share": 1.0,
+      "factor": 20
+    },
+    {
+      "name": "global_5_x25",
+      "injection": "global",
+      "detected": true,
+      "composition": {
+        "level": "WARN",
+        "detail": "负对照/基因计数比值全片偏高（中位 0.484，100.0% 的 FOV 超过阈值 0.100）——这是全片信噪比不足，不是某一处脏区，位置信息对判读没有帮助；质控后全片保留 11.6%"
+      },
+      "differential": {
+        "level": "BLOCK"
+      },
+      "pattern": "global",
+      "n_flagged": 10,
+      "n_fov": 10,
+      "share_flagged": 1.0,
+      "ratio_median": 0.4843,
+      "ratio_max": 0.6423,
+      "threshold": 0.1,
+      "actionable": true,
+      "region": null,
+      "qc_flagged_retention": 0.1128,
+      "qc_other_retention": NaN,
+      "qc_overall_retention": 0.1164,
+      "qc_flagged_kept_share": 1.0,
+      "factor": 25
+    }
+  ]
+}

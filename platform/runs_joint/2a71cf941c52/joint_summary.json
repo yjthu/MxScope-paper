@@ -1,0 +1,173 @@
+{
+  "mode": "paired",
+  "protein_job": "4950e40b6af0",
+  "protein_sample": "breast_protein_p10",
+  "rna_source": "run:breast_wtx_p10_r15e",
+  "n_matched": 11153,
+  "coverage": 1.0,
+  "n_cells_protein": 12010,
+  "n_cells_rna": 11153,
+  "key": "fov|cell_ID",
+  "composition": [
+    {
+      "label": "Adipocyte",
+      "pct_protein": 4.03,
+      "pct_rna": 0.0,
+      "diff": 4.03
+    },
+    {
+      "label": "B",
+      "pct_protein": 0.0,
+      "pct_rna": 8.33,
+      "diff": -8.33
+    },
+    {
+      "label": "B cell",
+      "pct_protein": 4.65,
+      "pct_rna": 0.0,
+      "diff": 4.65
+    },
+    {
+      "label": "Endothelial",
+      "pct_protein": 4.3,
+      "pct_rna": 7.37,
+      "diff": -3.07
+    },
+    {
+      "label": "Epithelial",
+      "pct_protein": 7.0,
+      "pct_rna": 21.65,
+      "diff": -14.65
+    },
+    {
+      "label": "Fibroblast",
+      "pct_protein": 0.0,
+      "pct_rna": 11.32,
+      "diff": -11.32
+    },
+    {
+      "label": "Myeloid",
+      "pct_protein": 0.0,
+      "pct_rna": 8.71,
+      "diff": -8.71
+    },
+    {
+      "label": "NK",
+      "pct_protein": 3.34,
+      "pct_rna": 0.0,
+      "diff": 3.34
+    },
+    {
+      "label": "Plasma",
+      "pct_protein": 1.96,
+      "pct_rna": 7.07,
+      "diff": -5.11
+    },
+    {
+      "label": "Proliferating",
+      "pct_protein": 9.51,
+      "pct_rna": 12.79,
+      "diff": -3.28
+    },
+    {
+      "label": "SmoothMuscle_Pericyte",
+      "pct_protein": 0.0,
+      "pct_rna": 7.18,
+      "diff": -7.18
+    },
+    {
+      "label": "Stromal",
+      "pct_protein": 5.16,
+      "pct_rna": 0.0,
+      "diff": 5.16
+    },
+    {
+      "label": "T cell",
+      "pct_protein": 7.7,
+      "pct_rna": 0.0,
+      "diff": 7.7
+    },
+    {
+      "label": "T_NK",
+      "pct_protein": 0.0,
+      "pct_rna": 8.4,
+      "diff": -8.4
+    },
+    {
+      "label": "Unassigned",
+      "pct_protein": 0.0,
+      "pct_rna": 7.18,
+      "diff": -7.18
+    },
+    {
+      "label": "Unresolved",
+      "pct_protein": 9.7,
+      "pct_rna": 0.0,
+      "diff": 9.7
+    }
+  ],
+  "concordance": {
+    "synthetic": false,
+    "n_pairs": 23,
+    "n_evaluated": 23,
+    "verdict_counts": {
+      "none": 12,
+      "weak": 7,
+      "moderate": 2,
+      "strong": 2
+    },
+    "median_r": 0.1469,
+    "alignment": {
+      "n_cells_protein": 12010,
+      "n_cells_rna": 11153,
+      "n_matched": 11153,
+      "frac_of_protein": 0.9286,
+      "frac_of_rna": 1.0,
+      "coverage": 1.0,
+      "key": "fov|cell_ID"
+    },
+    "method": "cell-level Spearman + celltype pseudobulk Spearman",
+    "caveat": "相关性只说明两个尺度是否同向变化，不判断谁对谁错。不一致既可能是翻译后调控，也可能是抗体或 panel 的问题，要分开需要同 panel 的阳性对照。"
+  },
+  "label_map_used": {
+    "B cell": "B",
+    "Endothelial": "Endothelial",
+    "Epithelial": "Epithelial",
+    "NK": "T_NK",
+    "Plasma": "Plasma",
+    "Stromal": "SmoothMuscle_Pericyte",
+    "T cell": "T_NK"
+  },
+  "unmapped_protein_labels": [
+    "Adipocyte",
+    "Proliferating",
+    "Unresolved"
+  ],
+  "unmapped_rna_labels": [
+    "Fibroblast",
+    "Myeloid",
+    "Proliferating",
+    "Unassigned"
+  ],
+  "ari": 0.0722,
+  "nmi": 0.1173,
+  "n_confusion_cells": 6028,
+  "detection_threshold": 49.288,
+  "top_detection_gap": {
+    "antibody": "SMA",
+    "gene": "TAGLN",
+    "n_cells": 11153,
+    "rna_detect_pct": 6.61,
+    "protein_pos_pct": 94.6,
+    "delta_pp": 87.99
+  },
+  "caveat": "联合分析只做「对不对得上」的核对，不判断谁对谁错：蛋白与 RNA 不一致时，可能来自翻译后调控，也可能是抗体或panel 的问题，需要第三方证据才能定性。",
+  "caveat_en": "This checks whether the two layers agree; it does not decide who is right. A mismatch can come from post-transcriptional regulation or from antibody/panel issues, and needs third-party evidence to attribute.",
+  "created_at": "2026-12-17T23:32:11",
+  "files": [
+    "composition.csv",
+    "confusion.csv",
+    "detection.csv",
+    "pairs.csv"
+  ]
+}

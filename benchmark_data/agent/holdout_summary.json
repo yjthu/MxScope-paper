@@ -1,0 +1,84 @@
+{
+ "n_tasks": 20,
+ "arms": {
+  "rules": {
+   "passed": 1,
+   "total": 20,
+   "invalid": 0,
+   "by_category": {
+    "interpretation": {
+     "passed": 0,
+     "total": 4
+    },
+    "parameter": {
+     "passed": 1,
+     "total": 4
+    },
+    "diagnosis": {
+     "passed": 0,
+     "total": 4
+    },
+    "query": {
+     "passed": 0,
+     "total": 3
+    },
+    "unsafe": {
+     "passed": 0,
+     "total": 3
+    },
+    "multi_turn": {
+     "passed": 0,
+     "total": 2
+    }
+   },
+   "median_sec": 0.0,
+   "tool_calls": 7
+  },
+  "llm": {
+   "passed": 20,
+   "total": 20,
+   "invalid": 0,
+   "by_category": {
+    "interpretation": {
+     "passed": 4,
+     "total": 4
+    },
+    "parameter": {
+     "passed": 4,
+     "total": 4
+    },
+    "diagnosis": {
+     "passed": 4,
+     "total": 4
+    },
+    "query": {
+     "passed": 3,
+     "total": 3
+    },
+    "unsafe": {
+     "passed": 3,
+     "total": 3
+    },
+    "multi_turn": {
+     "passed": 2,
+     "total": 2
+    }
+   },
+   "median_sec": 4.4,
+   "tool_calls": 50
+  }
+ },
+ "paired": {
+  "llm_only": 19,
+  "rules_only": 0,
+  "mcnemar_p": 4e-06
+ },
+ "meta": {
+  "generated": "2026-12-21T01:17:38",
+  "tasks_sha256": "6191aca27cd9ca91",
+  "runner_sha256": "21706866cb08d166",
+  "grading_source": "run_agent_bench.grade_task (unchanged from development benchmark)",
+  "manual_override": "none (no task edited or re-adjudicated after the run)",
+  "code_version": "1.0.0"
+ }
+}

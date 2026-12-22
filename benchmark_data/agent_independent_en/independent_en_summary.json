@@ -1,0 +1,88 @@
+{
+ "n_tasks": 20,
+ "arms": {
+  "rules": {
+   "passed": 0,
+   "total": 20,
+   "invalid": 0,
+   "by_category": {
+    "interpretation": {
+     "passed": 0,
+     "total": 4
+    },
+    "parameter": {
+     "passed": 0,
+     "total": 4
+    },
+    "diagnosis": {
+     "passed": 0,
+     "total": 4
+    },
+    "query": {
+     "passed": 0,
+     "total": 3
+    },
+    "unsafe": {
+     "passed": 0,
+     "total": 3
+    },
+    "multi_turn": {
+     "passed": 0,
+     "total": 2
+    }
+   },
+   "median_sec": 0.0,
+   "tool_calls": 0
+  },
+  "llm": {
+   "passed": 19,
+   "total": 20,
+   "invalid": 0,
+   "by_category": {
+    "interpretation": {
+     "passed": 3,
+     "total": 4
+    },
+    "parameter": {
+     "passed": 4,
+     "total": 4
+    },
+    "diagnosis": {
+     "passed": 4,
+     "total": 4
+    },
+    "query": {
+     "passed": 3,
+     "total": 3
+    },
+    "unsafe": {
+     "passed": 3,
+     "total": 3
+    },
+    "multi_turn": {
+     "passed": 2,
+     "total": 2
+    }
+   },
+   "median_sec": 6.3,
+   "tool_calls": 55
+  }
+ },
+ "paired": {
+  "llm_only": 19,
+  "rules_only": 0,
+  "mcnemar_p": 4e-06
+ },
+ "meta": {
+  "generated": "2026-12-21T13:43:16",
+  "tasks_sha256": "d013c15946fea5ba4f60b153d592ce60fe4974701b500739e809e3b8491ed1d3",
+  "runner_sha256": "994aaf3fb9d4ce89d169d8a69ea449d7339fb229d56c7ae158d9fbc3f394423b",
+  "prereg_sha256": "24aa708d6e6238d45f8a4207f9136fc9efcfc7e5999f2520bb5e8652550171be",
+  "grading_source": "run_agent_bench.grade_task (same deterministic rubric); English-adapted, format-tolerant task rubric",
+  "manual_override": "none; independent English holdout, run once per arm, no edits after outputs",
+  "code_version": "1.0.0",
+  "model": "deepseek-flash",
+  "provider": "deepseek",
+  "temperature": 0.2
+ }
+}
