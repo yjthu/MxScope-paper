@@ -16,7 +16,7 @@ script='toc'
 runpy.run_path('TOC/render.py',run_name='__main__')
 for row in list(csv.DictReader(open('Panel_sources.csv',encoding='utf-8-sig'))):
  for rel in row['relative_to_project'].split(' + '):paths.add(('render',root/rel))
-for run in ['cortex6k_full_r20','cortex6k_full']:paths.add(('draw',root/'benchmark_data/bench/runs'/run/'annot/adata_annotated.h5ad'))
+for run in ['cortex6k_full_r20','cortex6k_full']:paths.add(('draw',root/'benchmark_data/runs'/run/'annot/adata_annotated.h5ad'))
 with open('Inputs.csv','w',newline='',encoding='utf-8-sig') as f:
  w=csv.writer(f);w.writerow(['script','project_relative_path','bytes','sha256'])
  for s,p in sorted(paths):

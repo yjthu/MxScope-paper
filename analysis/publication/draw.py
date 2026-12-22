@@ -8,7 +8,7 @@ from matplotlib.colors import LinearSegmentedColormap
 import numpy as np,pandas as pd
 base=Path(__file__).resolve().parent
 out=base/'figures';out.mkdir(exist_ok=True)
-root=base.parents[1]; bench=root/'benchmark_data/bench'
+root=base.parents[1]; bench=root/'benchmark_data'
 data=base/'figdata'
 def read(p):return json.loads(p.read_text('utf8'))
 gap=read(bench/'phase0/gapfill_20261219.json')

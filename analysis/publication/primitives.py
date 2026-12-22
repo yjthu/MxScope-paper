@@ -7,7 +7,7 @@ from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.backends.backend_pdf import PdfPages
 import pandas as pd,numpy as np,h5py
 base=Path(__file__).resolve().parent
-root=base.parents[1]; plat=root/'platform';bench=root/'benchmark_data/bench'
+root=base.parents[1]; plat=root/'platform';bench=root/'benchmark_data'
 ln=plat/'runs/lymph_node_6k_full';mod=plat/'runs/audit_rna/modules';prot=plat/'runs_protein/protein_demo';joint=plat/'runs_joint/2a71cf941c52'
 out=base/'figures';out.mkdir(exist_ok=True)
 P,T,O,G,R='#660874','#007D79','#CD8324','#A5B2BF','#BC4153'

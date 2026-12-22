@@ -20,6 +20,30 @@ and no QA reports**.
 | `INPUTS_MANIFEST.csv` | Every expected input with bytes, SHA-256 and whether it is included |
 | `check_inputs.py` | Verifies included inputs and lists the missing large objects |
 
+## Datasets covered
+
+The manuscript analyses **five public CosMx datasets** (6K human cortex, WTx human breast with
+protein, D4 mouse colon, Lung5_Rep1 1K lung and LN-6K human lymph node), two kidney-tumour
+samples (naturally degraded examples), and frozen agent-evaluation records. The repository
+covers all of them. WTx is not missing: its figure inputs are shipped as small frozen tables;
+only four large processed `.h5ad` objects from the 6K cortex dataset are omitted because of
+GitHub file-size limits (see "Full 12-figure rebuild" below).
+
+| Dataset | Shown in | How it is represented here |
+|---|---|---|
+| 6K human cortex (392 FOVs, 188,686 input cells) | Fig 2A,C,D; Fig 3A,B,E; Fig 4C,E,F; Fig S5 | `benchmark_data/phase0/qc_axis_raw_6k.json`, `benchmark_data/runs/cortex6k_full/stability/stability_long.csv`, summary fields in `gapfill_20261219.json`, and four `.h5ad` objects to supply separately |
+| WTx human breast + protein (108 FOVs, 152,451 cells) | Fig 1B; Fig 3A,C,D; Fig 4A,B; Graphical Abstract; Fig S3 (protein); Fig S4 (paired) | `analysis/publication/figdata/fig3_wtx_spatial_markers.csv` (FOV 132/133 cells), `fig3_wtx_rna_protein_pairs.csv` (22 RNA–protein pairs), `platform/runs_protein/**`, `platform/runs_joint/**`, `gapfill_20261219.json` |
+| LN-6K human lymph node (40 FOVs, 184,994 cells) | Fig 2A,B; Fig 3A,B; Fig 4A,B,D; Fig S1 | `platform/runs/lymph_node_6k_full/**`, `stability_long.csv`, `fig2_gate_matrix.csv`, `table1_datasets.csv` |
+| D4 mouse colon (10 samples, 133,327 cells) | Fig 3A; Fig 4A,B; Fig S2M | `table1_datasets.csv`, `gapfill_20261219.json`, `benchmark_data/runs/d4_mc3_P1/**` |
+| Lung5_Rep1 1K lung (30 FOVs, 100,292 cells) | Fig 3A; Fig 4A,B | `table1_datasets.csv`, `gapfill_20261219.json` |
+| Kidney-tumour samples (2) | Fig 2A; Fig S5D,E | `fig2_gate_matrix.csv`, `benchmark_data/phase0/f5_negative_control_injection.json` |
+| Frozen agent task sets (development, Chinese, English, independent English) | Fig 5; Fig S6 | `benchmark_data/agent/**`, `benchmark_data/agent_en/**`, `benchmark_data/agent_independent_en/**` |
+
+`fig1.py` (Fig 1B) and `TOC/render.py` (Graphical Abstract) both read the WTx FOV tables under
+`analysis/publication/figdata/`; `draw.py` reads the WTx pair/marker tables plus the protein and
+paired-run outputs for Fig 3C,D and the stability summaries for Fig 4A,B. Supplementary Figures
+S1–S4 are replotted from the `platform/runs*` outputs listed in `Panel_sources.csv`.
+
 ## Requirements
 
 - Python 3.11+ (validated with the pinned set in `requirements.txt`: numpy, pandas,
@@ -63,8 +87,10 @@ dataset (6,278 genes + 344 controls; 392 FOVs, 188,686 input cells). How to rege
 | `cortex6k_p10_r15i` | 6K cortex, 10-FOV subset | 100 / 20 / 5.0 | 1.5 | 2000 / 30 | 5,757 |
 
 All runs use `random_seed = 0`, annotation by marker scoring with CellTypist transfer and
-adjudication defaults (`species = human`, `tissue = brain`). The full objects are used by
-`draw.py` (stability panels); the 10-FOV objects by `render.py` (Supplementary Figure S2).
+adjudication defaults (`species = human`, `tissue = brain`). The two full-object runs are used by
+`draw.py` (Figure 2C,D and Figure 4E); the two 10-FOV runs by `cards.py` via `render.py`
+(Supplementary Figure S5). The two 10-FOV objects cover the same 5,757 cells at resolutions 1.5
+and 0.8 for the controlled-perturbation panels.
 Place them at the following paths (the original sizes and checksums are listed for verification):
 
 | Expected path | Size | SHA-256 |
