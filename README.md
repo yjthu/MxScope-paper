@@ -2,7 +2,7 @@
 
 Clean, GitHub-sized package for regenerating the publication figures of
 **MxScope: an AI-assisted platform for automated, self-auditing analysis of CosMx spatial
-transcriptomics** (v1.0.0, iMeta revision). It contains the plotting code and the small
+transcriptomics** (v1.0.0, publication revision). It contains the plotting code and the small
 processed inputs — **no internal audit logs, no benchmark dumps, no manuscript/Word/PDF files
 and no QA reports**.
 
