@@ -107,12 +107,12 @@ agent.crosslingual.agree,Same-task zh/en LLM agreement,20/20,20/20,1,_internal/b
 agent.crosslingual.p,Chinese vs English LLM exact paired McNemar p,1.0,1.0,1,same as above,"b=0,c=0"
 agent.holdout.tool_calls,Chinese holdout LLM tool calls,61,61,1,_internal/bench/agent/holdout_results.json,52 read-only + 9 propose
 agent.holdout_en.tool_calls,English translated holdout LLM tool calls,64,64,1,_internal/bench/agent_en/holdout_en_results.json,9 proposals
-wtx.pairs_below_015,WTx RNA-protein pairs with rho<0.15,13,13,1,codex_manuscript/SpatialTrace_v3/figdata/fig3_wtx_rna_protein_pairs.csv,manuscript v1 had 10 (stale)
+wtx.pairs_below_015,WTx RNA-protein pairs with rho<0.15,13,13,1,figdata/fig3_wtx_rna_protein_pairs.csv,manuscript v1 had 10 (stale)
 ln.cluster8.margin,LN-6K cluster 8 marker score margin,0.0916,0.0916,1,platform/runs/lymph_node_6k_full/annot/cluster_scores.csv,"3.7009-3.6093; n=7,675"
 blind.adjudicated_oligo,Blinded/reference final oligodendrocyte after adjudication,3630,3630,1,_internal/bench/blind/runs/blind_bm02/adjudicate/final_composition.csv; .../cortex6k_p10_r15i/adjudicate,934 unresolved assigned to oligodendrocytes
 blind.unresolved_before,Blind marker-stage Unresolved cells,934,934,1,_internal/bench/blind/runs/blind_bm02/annot/celltype_counts.csv,before adjudication
 tests.full_pass,Final v1.0.0 test suite passed,607,607,1,platform pytest tests,1 skipped; after sample-defaults/contact fixes
-fig2.runs,Fig 2a evaluation runs,11,11,1,codex_manuscript/SpatialTrace_v3/figdata/fig2_gate_matrix.csv,11 checks x 11 runs
+fig2.runs,Fig 2a evaluation runs,11,11,1,figdata/fig2_gate_matrix.csv,11 checks x 11 runs
 fig2.checks,Fig 2a checks,11,11,1,same,"SAMPLE,COORD,SCHEMA,DEPTH,NEGCTRL,MIXED,TRANSFER,EXPECT,AREA,LOWDEPTH,STAB"
 independent_en.llm,Independent English holdout LLM pass,19,19,1,_internal/bench/agent_independent_en/independent_en_summary.json,new 20 tasks; same model/tools/state; one run
 independent_en.rules,Independent English holdout rules pass,0,0,1,same,rules baseline

@@ -38,7 +38,7 @@ GitHub file-size limits (see "Full 12-figure rebuild" below).
 | D4 mouse colon (10 samples, 133,327 cells) | Fig 3A; Fig 4A,B; Fig S2M | `table1_datasets.csv`, `gapfill_20261219.json`, `benchmark_data/runs/d4_mc3_P1/**` |
 | Lung5_Rep1 1K lung (30 FOVs, 100,292 cells) | Fig 3A; Fig 4A,B | `table1_datasets.csv`, `gapfill_20261219.json` |
 | Kidney-tumour samples (2) | Fig 2A; Fig S5D,E | `fig2_gate_matrix.csv`, `benchmark_data/phase0/f5_negative_control_injection.json` |
-| Frozen agent task sets (development, Chinese, English, independent English) | Fig 5; Fig S6 | `benchmark_data/agent/**`, `benchmark_data/agent_en/**`, `benchmark_data/agent_independent_en/**` |
+| Agent task sets (development, Chinese, English, independent English) | Fig 5; Fig S6 | `benchmark_data/agent/**`, `benchmark_data/agent_en/**`, `benchmark_data/agent_independent_en/**` |
 
 `fig1.py` (Fig 1B) and `TOC/render.py` (Graphical Abstract) both read the WTx FOV tables under
 `analysis/publication/figdata/`; `draw.py` reads the WTx pair/marker tables plus the protein and
