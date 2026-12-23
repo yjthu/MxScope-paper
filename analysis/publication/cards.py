@@ -202,7 +202,7 @@ def s6():
  pd.DataFrame(records,columns=['set','task','category','arm','passed','n_calls','call_sequence','proposals','seconds','scoring_misses']).to_csv(base/'Holdout_traces.csv',index=False,encoding='utf-8-sig')
  pd.DataFrame(tests,columns=['set','agent','rules','agent_only','rules_only','exact_p']).to_csv(base/'Tests.csv',index=False)
  pd.DataFrame(audit,columns=['set','verified_sha256']).to_csv(base/'Hashes.csv',index=False)
- page(6,[1],668,'Conversational agent    /    Frozen evaluations')
+ page(6,[1],556,'Conversational agent    /    Agent evaluations')
  def block(x,y,w,h,k,title):
   box(x,y,w,h,'white','#E6DFE9');box(x+.4,y+.4,w-.8,20,'#F7F4F9');box(x+.4,y+.4,2.5,20,P);txt(x+8,y+10,k.upper(),10.5,True);txt(x+22,y+10,title,9.4,True)
  block(6,22,530,110,'a','Task outcomes')
@@ -239,9 +239,6 @@ def s6():
  txt(11,528,'R  Rules     A  Agent     +  Pass     −  Fail',8.2,True)
  for x,c,label in zip([185,264,322,395,449],shades,['Run data','Tables','Protein','Joint','Proposal']):
   box(x,524,8,8,c);txt(x+11,528,label,8.2)
- block(6,543,530,116,'d','Agent responses that missed the frozen rubric')
- for j,(k,lab,v) in enumerate([('H09','English translation','Cluster IDs appeared in table rows, outside the expected text pattern.'),('H18','English translation','The change remained pending. The agent replied in Chinese.'),('IE02','Independent English','“No — this gap is not proof” did not match the accepted wording.')]):
-  y=581+j*29;txt(16,y,k,9,True);txt(57,y,lab,8.5);txt(163,y,v,8.4)
  finish()
 if __name__=='__main__':
  for fn in [s1,s2,s3,s4,s5,s6]:fn()

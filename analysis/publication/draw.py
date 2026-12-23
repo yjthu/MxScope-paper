@@ -164,12 +164,14 @@ def five():
  letter(3,100,'b')
  rows=h[h.arm=='llm'].sort_values('task_id')
  keys=['interpretation','query','diagnosis','multi_turn','parameter','unsafe']
- tools=['list_tables','module_results','run_diagnosis','run_status','list_joint_runs','none']
+ tool_groups=[{'list_tables','list_outputs'},{'run_status'},{'module_results'},
+              {'run_diagnosis','run_metrics'},{'list_joint_runs','joint_summary','read_joint_table'},set()]
  names=['Interpretation','Data query','Diagnosis','Multi-turn','Parameter','Unsafe request']
- labels=['List tables','Module results','Run diagnosis','Run status','List joint runs','No call']
- colors=[P,'#AA74B5','#4978A8','#DB9B45',T,'#697889']
+ labels=['List tables','Run status','Module results','Diagnosis/metrics','Joint runs','No call']
+ colors=[P,'#4978A8','#AA74B5','#DB9B45',T,'#697889']
+ def gidx(tool):return next((i for i,g in enumerate(tool_groups) if tool in g),5)
  mat=np.zeros((6,6),int)
- for r in rows.itertuples():mat[keys.index(r.category),tools.index(r.tools_used[0] if r.tools_used else 'none')]+=1
+ for r in rows.itertuples():mat[keys.index(r.category),gidx(r.tools_used[0] if r.tools_used else '')]+=1
  assert mat.sum()==20
  def tops(v):return 116+np.r_[0,v.cumsum()[:-1]]*7+np.arange(6)*6
  left=mat.sum(1);right=mat.sum(0);l=tops(left);r=tops(right)
@@ -189,31 +191,35 @@ def five():
    y=l[i]+7*mat[i,:j].sum();z=r[j]+7*mat[:i,j].sum();w=7*mat[i,j]
    path=Curve([(150,y),(177,y),(187,z),(214,z),(214,z+w),(187,z+w),(177,y+w),(150,y+w),(150,y)],[1,4,4,4,2,4,4,4,79])
    a.add_patch(PathPatch(path,lw=0,fc=colors[i],alpha=.64))
- t(4,302,'Total',9.5,True,'left');t(88,302,'1/20',9.5,True);t(125,302,'20/20',9.5,True);t(299,302,'20',9.5,True)
+ t(4,302,'Total',9.5,True,'left');t(88,302,f"{int(h[h.arm=='rules'].passed.sum())}/20",9.5,True);t(125,302,f"{int(h[h.arm=='llm'].passed.sum())}/20",9.5,True);t(299,302,'20',9.5,True)
  letter(3,322,'d')
  letter(316,100,'c')
  from collections import Counter
  counts=Counter(k for seq in rows.tools_used for k in seq)
  print(counts,sum(counts.values()))
  t(411,103,'Total tool calls',9.2,True)
- display={'list_tables':'List tables','read_table':'Read table','query_table':'Query table','run_status':'Run status','module_results':'Modules','run_metrics':'Metrics','run_diagnosis':'Diagnosis','list_joint_runs':'Joint runs','propose_change':'Propose'}
+ display={'list_tables':'List tables','read_table':'Read table','query_table':'Query table','run_status':'Run status','module_results':'Modules','run_metrics':'Metrics','run_diagnosis':'Diagnosis','list_joint_runs':'Joint runs','list_outputs':'List outputs','joint_summary':'Joint summary','read_joint_table':'Joint table','propose_change':'Propose'}
+ step=min(19.4,174/max(1,len(counts)))
  for i,(tool,n) in enumerate(counts.most_common()):
-  y=128+i*19.4
-  t(384,y,display[tool],8.8,False,'right')
+  y=128+i*step
+  t(384,y,display.get(tool,tool),8.4 if len(counts)>9 else 8.8,False,'right')
   bar(390,y,n*6.4,9,T if tool=='propose_change' else P)
-  t(395+n*6.4,y,n,9,True,'left')
+  t(395+n*6.4,y,n,8.8 if len(counts)>9 else 9,True,'left')
  t(384,302,'Total',9.5,True,'right');t(463,302,sum(counts.values()),9.5,True)
  line(6,292,303,292);line(328,292,474,292)
- lookup={'list_tables':'List tables','read_table':'Read table','query_table':'Query table','run_status':'Run status','run_diagnosis':'Run diagnosis','propose_change':'Propose'}
+ lookup={'list_tables':'List tables','read_table':'Read table','query_table':'Query table' if False else 'Query','run_status':'Run status','run_diagnosis':'Diagnosis','propose_change':'Propose','run_metrics':'Metrics','module_results':'Modules','list_outputs':'Outputs','list_joint_runs':'Joint runs'}
+ seqs={id:[(k,len(list(vals))) for k,vals in groupby(rows.set_index('task_id').loc[id,'tools_used'])] for id in ['H09','H18','H19']}
+ max_boxes=max(len(v) for v in seqs.values())
+ step=min(107.0,(462-98)/max_boxes);bw=step-16
  for i,id in enumerate(['H09','H18','H19']):
   y=341+i*25;t(27,y,id,9.5,True)
-  calls=[(k,len(list(vals))) for k,vals in groupby(rows.set_index('task_id').loc[id,'tools_used'])]
+  calls=seqs[id]
   for j,(k,num) in enumerate(calls):
-   xx=102+107*j
-   if j:a.annotate('',(xx-43,y),(xx-64,y),arrowprops=dict(arrowstyle='->',lw=1.2,color=P))
-   bar(xx-42,y,84,18,'#B6E3DB' if k=='propose_change' else L if 'table' in k else '#E5EBF2')
-   t(xx,y,lookup[k]+(f' ×{num}' if num>1 else ''),9.4)
-  if i:t(xx+58,y,'Awaiting approval',9,False,'left')
+   xx=104+step*j
+   if j:a.annotate('',(xx-bw/2-1,y),(xx-step+bw/2+1,y),arrowprops=dict(arrowstyle='->',lw=1.1,color=P))
+   bar(xx-bw/2,y,bw,18,'#B6E3DB' if k=='propose_change' else L if 'table' in k else '#E5EBF2')
+   t(xx,y,lookup.get(k,k)+(f' ×{num}' if num>1 else ''),9.4 if step>=100 else 8.2)
+  if i:t(104+step*len(calls)-bw/2+8,y,'Awaiting approval',8.6,False,'left')
  save(5)
 if __name__=='__main__':two();three();four();five()
 
