@@ -48,7 +48,7 @@ replotted from the `platform/runs*` and `benchmark_data/` outputs listed in
 `Panel_sources.csv`.
 
 
-Archived task wording and results from before the natural-language prompt update are under `benchmark_data/_archive/agent_pre_humanized_20261223/`.
+Scoring evaluates the specified facts and actions; response language was not scored separately. Archived task wording and results from before the natural-language prompt update are under `benchmark_data/_archive/agent_pre_humanized_20261223/`.
 
 ## Requirements
 

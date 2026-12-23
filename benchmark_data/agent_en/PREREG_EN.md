@@ -2,9 +2,9 @@
 
 Date frozen: 2026-12-21 (before running any English task); prompts naturalized and re-run once on 2026-12-23 for the v1.0.0 release
 
-Amendment (2026-12-23): the 20 Chinese prompts and their English translations were rewritten in more natural user phrasing (removing internal table names and parameter-path hints), and H08 was updated from the retired `transfer.min_overlap` parameter to `annotate.min_markers = 3`. Both the Chinese holdout and this English-translation set were re-run once per arm on the same release build; earlier frozen prompts and results are archived under `../_archive/agent_pre_humanized_20261223/`.
-Scope: cross-lingual consistency check on the **same 20 held-out tasks** already frozen in
-`../agent/tasks_holdout.json`; this is **not** a new independent holdout set.
+Amendment (2026-12-23): the 20 Chinese prompts and their English translations were rewritten in more natural user phrasing (removing internal table names and parameter-path hints), and H08 was updated from the retired `transfer.min_overlap` parameter to `annotate.min_markers = 3`. The fact patterns for H09 and H14 were extended on 2026-12-23 to accept Markdown table rows and standalone numeric tokens in place of inline prose; the Chinese replies were regraded once with the amended rubric (no new model sampling) and this English-translation arm was run once with it. The English H04 prompt was clarified before that final English run. Scoring evaluates the specified facts and actions; response language is not scored separately. Earlier prompts, rubrics and results are archived under `../_archive/agent_pre_humanized_20261223/`; the earlier 18/20 English result used the superseded prompts and rubric and is not a model-capability comparison.
+Scope: cross-lingual consistency check on the **same 20 tasks** fixed in
+`../agent/tasks_holdout.json` (the Chinese evaluation set); this is **not** a new independent English set.
 
 ## Frozen inputs
 
