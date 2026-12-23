@@ -138,8 +138,8 @@ def four():
  assert tally['size'].sum()==173434 and tally['sum'].sum()==151202
  tally.to_csv(base/'label_agreement.csv')
  raw[['qcCellsFlagged',*flags]].apply(lambda col: col.value_counts().to_json()).to_csv(base/'vendor_flags.csv')
- for j,(lettername,name) in enumerate(zip('EFG',['Vendor labels','Filtering (100 → 130)','Local loss (%)'])):
-  letter(3+161*j,321,lettername);t(82+161*j,321,name,9.5,True)
+ for j,lettername in enumerate('EFG'):
+  letter(3+161*j,321,lettername)
  cm=LinearSegmentedColormap.from_list('loss',['#F4EDF7','#D7B3DE','#A363AE',P,'#340040'])
  idx=np.random.default_rng(43).permutation(len(df))
  for j in range(3):
@@ -165,8 +165,6 @@ def four():
  m.imshow([np.linspace(0,1,240)],aspect='auto',cmap=cm);m.axis('off')
  for j,v in enumerate(['0','2','4','6','≥8']):t(345+114*j/4,483,v,8.4)
  letter(3,506,'H');letter(242,506,'I')
- t(120,506,'Excluded by vendor label (%)',9.6,True)
- t(364,506,'Reanalysis · cell fractions (%)',9.6,True)
  t(82,521,'Min. counts',8.4,True,'right');t(82,534,'Excluded',8.4,True,'right')
  for j,mc in enumerate([50,100,130]):
   xx=110+j*50
