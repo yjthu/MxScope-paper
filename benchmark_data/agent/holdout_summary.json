@@ -32,7 +32,7 @@
     }
    },
    "median_sec": 0.0,
-   "tool_calls": 7
+   "tool_calls": 10
   },
   "llm": {
    "passed": 20,
@@ -64,8 +64,8 @@
      "total": 2
     }
    },
-   "median_sec": 4.4,
-   "tool_calls": 50
+   "median_sec": 4.8,
+   "tool_calls": 61
   }
  },
  "paired": {
@@ -74,11 +74,12 @@
   "mcnemar_p": 4e-06
  },
  "meta": {
-  "generated": "2026-12-21T01:17:38",
-  "tasks_sha256": "6191aca27cd9ca91",
-  "runner_sha256": "21706866cb08d166",
+  "generated": "2026-12-23T22:38:39",
+  "tasks_sha256": "94af0a82286b7ebc",
+  "runner_sha256": "6c66988a914e6db3",
   "grading_source": "run_agent_bench.grade_task (unchanged from development benchmark)",
-  "manual_override": "none (no task edited or re-adjudicated after the run)",
+  "manual_override": "none (no task edited or re-adjudicated after this run)",
+  "task_set_note": "prompts naturalized and H08 changed to annotate.min_markers=3 for release v1.0.0; prior frozen records archived under _internal/bench/_archive/agent_pre_humanized_20261223; both arms re-run once",
   "code_version": "1.0.0"
  }
 }

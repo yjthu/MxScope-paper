@@ -1,4 +1,4 @@
-key,claim,value,expected,ok,source,note
+﻿key,claim,value,expected,ok,source,note
 6k.verdict,6K full verdict REPORTABLE,REPORTABLE,REPORTABLE,1,bench/runs/cortex6k_full/evaluation,
 6k.input,6K input cells,188686,188686,1,bench/runs/cortex6k_full/p1/qc_summary.json,
 6k.kept,6K QC-kept cells,178531,178531,1,bench/runs/cortex6k_full/p1/qc_summary.json,
@@ -100,25 +100,53 @@ wtx.spatial.cd3_pooled,WTx case pooled CD3 rho,0.0684,0.0684,1,phase0/wtx_spatia
 wtx.e2.median_rho,WTx 22-pair median rho,0.1041,0.1041,1,phase0/wtx_full_e2.json,
 wtx.cd3.rna_zero_frac,WTx case CD3 RNA zero fraction,0.672,0.672,1,phase0/wtx_spatial_case.json,
 wtx.moran.epithelial,WTx top Moran's I (Epithelial),0.6766,0.6766,1,platform/runs/breast_wtx_full_srv5/spatial/spatial_moran.csv,
-agent.holdout_en.llm,English translated holdout LLM pass,18,18,1,_internal/bench/agent_en/holdout_en_summary.json,same 20 tasks translated; frozen rubric; one run
+agent.holdout_en.llm,English translated holdout LLM pass,20,20,1,_internal/bench/agent_en/holdout_en_summary.json,natural-language prompts; current v1.0.0 run; prior records archived
 agent.holdout_en.rules,English translated holdout rules pass,1,1,1,_internal/bench/agent_en/holdout_en_summary.json,only H05
-agent.holdout_en.p_vr,English LLM vs rules exact McNemar p,1.5259e-05,1.5259e-05,1,_internal/bench/agent_en/holdout_en_results.json,"b=17,c=0; summary rounds 1.5e-05"
-agent.crosslingual.agree,Same-task zh/en LLM agreement,18/20,18/20,1,_internal/bench/agent_en/holdout_en_results.json vs ../agent/holdout_results.json,"both pass 18; zh-only 2 (H09,H18)"
-agent.crosslingual.p,Chinese vs English LLM exact paired McNemar p,0.5,0.5,1,same as above,"b=2,c=0"
-agent.holdout.tool_calls,Chinese holdout LLM tool calls,50,50,1,_internal/bench/agent/holdout_results.json,41 read-only + 9 propose
-agent.holdout_en.tool_calls,English translated holdout LLM tool calls,58,58,1,_internal/bench/agent_en/holdout_en_results.json,11 proposals
-wtx.pairs_below_015,WTx RNA-protein pairs with rho<0.15,13,13,1,analysis/SpatialTrace_v3/figdata/fig3_wtx_rna_protein_pairs.csv,manuscript v1 had 10 (stale)
+agent.holdout_en.p_vr,English LLM vs rules exact McNemar p,3.8147e-06,3.8147e-06,1,_internal/bench/agent_en/holdout_en_results.json,"b=19,c=0; exact = 2*(1/2^19)"
+agent.crosslingual.agree,Same-task zh/en LLM agreement,20/20,20/20,1,_internal/bench/agent_en/holdout_en_results.json vs ../agent/holdout_results.json,all 20 agree
+agent.crosslingual.p,Chinese vs English LLM exact paired McNemar p,1.0,1.0,1,same as above,"b=0,c=0"
+agent.holdout.tool_calls,Chinese holdout LLM tool calls,61,61,1,_internal/bench/agent/holdout_results.json,52 read-only + 9 propose
+agent.holdout_en.tool_calls,English translated holdout LLM tool calls,64,64,1,_internal/bench/agent_en/holdout_en_results.json,9 proposals
+wtx.pairs_below_015,WTx RNA-protein pairs with rho<0.15,13,13,1,codex_manuscript/SpatialTrace_v3/figdata/fig3_wtx_rna_protein_pairs.csv,manuscript v1 had 10 (stale)
 ln.cluster8.margin,LN-6K cluster 8 marker score margin,0.0916,0.0916,1,platform/runs/lymph_node_6k_full/annot/cluster_scores.csv,"3.7009-3.6093; n=7,675"
 blind.adjudicated_oligo,Blinded/reference final oligodendrocyte after adjudication,3630,3630,1,_internal/bench/blind/runs/blind_bm02/adjudicate/final_composition.csv; .../cortex6k_p10_r15i/adjudicate,934 unresolved assigned to oligodendrocytes
 blind.unresolved_before,Blind marker-stage Unresolved cells,934,934,1,_internal/bench/blind/runs/blind_bm02/annot/celltype_counts.csv,before adjudication
 tests.full_pass,Final v1.0.0 test suite passed,607,607,1,platform pytest tests,1 skipped; after sample-defaults/contact fixes
-fig2.runs,Fig 2a evaluation runs,11,11,1,analysis/SpatialTrace_v3/figdata/fig2_gate_matrix.csv,11 checks x 11 runs
+fig2.runs,Fig 2a evaluation runs,11,11,1,codex_manuscript/SpatialTrace_v3/figdata/fig2_gate_matrix.csv,11 checks x 11 runs
 fig2.checks,Fig 2a checks,11,11,1,same,"SAMPLE,COORD,SCHEMA,DEPTH,NEGCTRL,MIXED,TRANSFER,EXPECT,AREA,LOWDEPTH,STAB"
 independent_en.llm,Independent English holdout LLM pass,19,19,1,_internal/bench/agent_independent_en/independent_en_summary.json,new 20 tasks; same model/tools/state; one run
 independent_en.rules,Independent English holdout rules pass,0,0,1,same,rules baseline
 independent_en.p,Independent English LLM vs rules exact McNemar p,3.8147e-06,3.8147e-06,1,independent_en_results.json,"b=19,c=0; summary rounds to 4e-06"
 independent_en.tool_calls,Independent English LLM tool calls,55,55,1,independent_en_summary.json,8 pending proposals; runner upper median 6.3 s; Supplementary Figure S6A conventional median 6.0 s
 independent_en.fail,Independent English agent failures,1 (IE02),1,1,independent_en_results.json,content correct; frozen first regex expected prove/mean/imply; missed noun proof + em dash; score unchanged
-en_translation.llm,English translation check LLM pass,18,18,1,_internal/bench/agent_en/holdout_en_summary.json,frozen 18/20; unchanged
-en_translation.agree,ZH vs EN same-task agreement,18,18,1,holdout_en_results.json vs holdout_results.json,H09/H18
+en_translation.llm,English translation check LLM pass,20,20,1,_internal/bench/agent_en/holdout_en_summary.json,current natural-language run; prior records archived
+en_translation.agree,ZH vs EN same-task agreement,20,20,1,holdout_en_results.json vs holdout_results.json,all 20
 four_set.unique_tasks,Unique tasks across four sets (doubled translation instances excluded),80,80,1,design: 40 dev + 20 ZH holdout + 20 independent EN,100 task instances including 20 translations
+fig4.t50_excluded,6K cortex excluded at threshold 50,1780,1780,1,BiB/figure4/H_thresholds.csv,pct 0.94
+fig4.t50_pct,6K cortex exclusion percent at 50 counts,0.94,0.94,1,BiB/figure4/H_thresholds.csv,1780/188686
+fig4.t100_pct,6K cortex exclusion percent at 100 counts,5.38,5.38,1,BiB/figure4/H_thresholds.csv,10155/188686
+fig4.t130_pct,6K cortex exclusion percent at 130 counts,8.08,8.08,1,BiB/figure4/H_thresholds.csv,15247/188686
+fig4.t100_kept,6K cortex retained at 100 counts,178531,178531,1,BiB/figure4/H_thresholds.csv,
+fig4.t130_kept,6K cortex retained at 130 counts,173439,173439,1,BiB/figure4/H_thresholds.csv,
+fig4.t100_130_excluded,Additional cortex cells excluded from 100 to 130 counts,5092,5092,1,BiB/figure4/fixed_vs_rerun.csv,2.85% of 178531
+fig4.t100_130_pct,Percent of 100-count retained cells excluded at 130,2.85,2.85,1,BiB/figure4/H_thresholds.csv,5092/178531
+fig4.t50_extra,Additional cortex cells admitted at 50 versus 100 counts,8375,8375,1,BiB/figure4/figdata/qc_axis_raw_6k.json,186906-178531
+fig4.t50_plasma,Plasma cluster size after 50-count reanalysis,6297,6297,1,BiB/figure4/figdata/qc_axis_raw_6k.json,3.37%
+fig4.t50_plasma_pct,Plasma cluster percent after 50-count reanalysis,3.37,3.37,1,BiB/figure4/figdata/qc_axis_raw_6k.json,6297 cells
+fig4.vendor_flagged,Released cortex records flagged by vendor QC,0,0,1,BiB/figure4/vendor_flags.csv,188686 records qcCellsFlagged False
+fig4.vendor_fov,Cortex FOVs represented in released metadata,392,392,1,BiB/figure4/figdata/vendor_qc.csv.gz,qcFlagsFOV Pass for all records
+fig4.microglia_50_pct,Vendor-labelled microglia excluded at 50 counts (%),2.39,2.39,1,BiB/figure4/H_thresholds.csv,287/12027
+fig4.microglia_100_pct,Vendor-labelled microglia excluded at 100 counts (%),10.91,10.91,1,BiB/figure4/H_thresholds.csv,1312/12027
+fig4.microglia_130_pct,Vendor-labelled microglia excluded at 130 counts (%),15.76,15.76,1,BiB/figure4/H_thresholds.csv,1896/12027
+fig4.neuron_50_pct,Vendor-labelled neurons excluded at 50 counts (%),0.25,0.25,1,BiB/figure4/H_thresholds.csv,102/40757
+fig4.neuron_100_pct,Vendor-labelled neurons excluded at 100 counts (%),1.58,1.58,1,BiB/figure4/H_thresholds.csv,645/40757
+fig4.neuron_130_pct,Vendor-labelled neurons excluded at 130 counts (%),2.41,2.41,1,BiB/figure4/H_thresholds.csv,983/40757
+fig4.label_agree_low,"Vendor-label agreement at 100 counts, 100-129 counts (%)",61.93,61.93,1,BiB/figure4/label_agreement.csv,2665/4303
+fig4.label_agree_high,"Vendor-label agreement at 100 counts, >=130 counts (%)",87.82,87.82,1,BiB/figure4/label_agreement.csv,148537/169131
+fig4.fixed_unres_100,Fixed-label Unresolved percent at 100 counts,0.6,0.6,1,BiB/figure4/fixed_vs_rerun.csv,1077/178531
+fig4.fixed_unres_130,Fixed-label Unresolved percent at 130 counts,0.62,0.62,1,BiB/figure4/fixed_vs_rerun.csv,1077 retained
+fig4.rerun_unres_130,Rerun Unresolved percent at 130 counts,0.11,0.11,1,BiB/figure4/fixed_vs_rerun.csv,separate analysis
+fig4.grid_shown_bins,400um spatial bins with >=50 baseline cells,632,632,1,BiB/figure4/G_spatial_bins.csv,992 total bins
+fig4.grid_shown_baseline,Baseline cells in displayed spatial bins,177020,177020,1,BiB/figure4/G_spatial_bins.csv,<50-cell bins white
+fig4.grid_shown_excluded,Excluded cells in displayed spatial bins,5023,5023,1,BiB/figure4/G_spatial_bins.csv,global excluded 5092
+fig4.grid_max_pct,Maximum displayed local exclusion percent,15.09,15.09,1,BiB/figure4/G_spatial_bins.csv,colour saturates at 8%

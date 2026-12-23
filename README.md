@@ -47,6 +47,9 @@ Figure 4 A–I (small frozen inputs in `figure4/figdata/`). Supplementary Figure
 replotted from the `platform/runs*` and `benchmark_data/` outputs listed in
 `Panel_sources.csv`.
 
+
+Archived task wording and results from before the natural-language prompt update are under `benchmark_data/_archive/agent_pre_humanized_20261223/`.
+
 ## Requirements
 
 - Python 3.11+ (validated with the pinned set in `requirements.txt`: numpy, pandas,

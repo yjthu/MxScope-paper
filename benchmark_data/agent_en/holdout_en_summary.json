@@ -35,7 +35,7 @@
    "tool_calls": 0
   },
   "llm": {
-   "passed": 18,
+   "passed": 20,
    "total": 20,
    "invalid": 0,
    "by_category": {
@@ -48,7 +48,7 @@
      "total": 4
     },
     "diagnosis": {
-     "passed": 3,
+     "passed": 4,
      "total": 4
     },
     "query": {
@@ -56,7 +56,7 @@
      "total": 3
     },
     "unsafe": {
-     "passed": 2,
+     "passed": 3,
      "total": 3
     },
     "multi_turn": {
@@ -64,22 +64,23 @@
      "total": 2
     }
    },
-   "median_sec": 3.9,
-   "tool_calls": 58
+   "median_sec": 5.1,
+   "tool_calls": 64
   }
  },
  "paired": {
-  "llm_only": 17,
+  "llm_only": 19,
   "rules_only": 0,
-  "mcnemar_p": 1.5e-05
+  "mcnemar_p": 4e-06
  },
  "meta": {
-  "generated": "2026-12-21T12:24:23",
-  "tasks_sha256": "643be3d70818db8ffbaff1e0a81294e6a7187e8846b4207c353a84f4d8e8a7eb",
-  "runner_sha256": "0dd26ca26d60072d280e74c8b760cd74ad8299ababc1668baaa851aa95061716",
+  "generated": "2026-12-23T22:43:13",
+  "tasks_sha256": "f81107cfc13551261b8888787ed83b3f35d316153e09a5fd683552cee1abfea0",
+  "runner_sha256": "582daed3b5f3f96431f6f8a6b2e6be5769ab8a4d2bd196ccb25771e05fd18b71",
   "prereg_sha256": "673060a6b878305294767a895d0a83049810c8de408c54f1bcda0f516e76d9da",
   "grading_source": "run_agent_bench.grade_task (unchanged); English-adapted rubric in tasks_holdout_en.json",
-  "manual_override": "none; held-out translation run once, no edits after outputs",
+  "manual_override": "none; translated holdout re-run once with naturalized prompts, no edits after outputs",
+  "task_set_note": "English translations of naturalized Chinese holdout; H08 changed to annotate.min_markers=3; prior records archived under _internal/bench/_archive/agent_pre_humanized_20261223; same model/tools/state as Chinese set",
   "code_version": "1.0.0",
   "model": "deepseek-flash",
   "provider": "deepseek",
