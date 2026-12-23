@@ -132,86 +132,11 @@ def three():
  save(3)
 
 def four():
- start(533);letter(3,10,'a');letter(287,10,'b')
- sv=gap['stability_v2']['datasets']
- for x,n in [(64,'Rank flip'),(113,'Presence'),(167,'Degraded'),(228,'Range (pp)'),(350,'Original'),(397,'v1'),(447,'v2')]:t(x,15,n,8.7,True)
- for i,k in enumerate(['6K','WTx','D4','Lung5','LN-6K']):
-  y=38+i*20;line(6,y+10,266,y+10);line(286,y+10,476,y+10)
-  t(35,y,k,9,True,'right');t(321,y,k,9,True,'right')
-  events=[e['type'] for e in sv[k]['events']] if i<4 else ['annotation_degraded']
-  for x,n in zip([64,113,167],['rank_flip','presence_flip','annotation_degraded']):
-   dot(x,y,P if n in events else '#D7DCE0','o',65 if n in events else 12)
-  v=sv[k]['band_max'] if i<4 else 22.82
-  bar(194,y,v*1.98,9,P);t(265,y,f'{v:.2f}',9,False,'right')
-  for x,state in zip([350,397,447],['RCC','CCC','CNC','CCC','--C'][i]):
-   if state=='-':t(x,y,'—')
-   else:dot(x,y,dict(R=T,C=O,N=R)[state],dict(R='o',C='^',N='s')[state],70)
- for x,c,m,n in [(289,T,'o','Reportable'),(352,O,'^','Caveats'),(405,R,'s','Not reportable')]:
-  dot(x,142,c,m,52);t(x+8,142,n,8.6,False,'left')
- dot(56,142,P);t(65,142,'Event',9,ha='left');dot(132,142,'#D7DCE0','o',14);t(141,142,'No event',9,ha='left')
-
- qc=read(bench/'phase0/qc_axis_raw_6k.json')
- def proportions(run):
-  return pd.read_csv(run/'stability/stability_long.csv').query('min_counts==100').pivot(index='resolution',columns='lineage',values='pct').sort_index()
- cortex=proportions(bench/'runs/cortex6k_full')
- ln=proportions(root/'platform/runs/lymph_node_6k_full')
- letter(3,166,'c');letter(237,166,'d')
- t(116,166,'6K cortex',10,True);t(360,166,'LN-6K',10,True)
- for x,k,c,mk in [(45,'Myeloid',P,'o'),(125,'Endothelial',T,'D')]:
-  dot(x,183,c,mk,42);t(x+9,183,k,9,ha='left')
- m=ax(44,198,175,80)
- for i,(res,q) in enumerate(cortex.iterrows()):
-  y=2-i
-  lo,hi=sorted([q.Myeloid,q.Endothelial])
-  m.hlines(y,lo,hi,color='#AB9CB8',lw=2)
-  for v,c,mk in [(q.Myeloid,P,'o'),(q.Endothelial,T,'D')]:
-   m.scatter(v,y,s=45,color=c,marker=mk,zorder=3)
-   m.annotate(f'{v:.2f}',(v,y),xytext=(-7 if v==lo else 7,0),textcoords='offset points',va='center',ha='right' if v==lo else 'left',fontsize=8.6)
- m.set(xlim=(4.85,8.25),ylim=(-.55,2.55),yticks=[0,1,2],yticklabels=['2.0','1.5','1.0'],xticks=[5,6,7,8],ylabel='Resolution',xlabel='Cells (%)')
- m.tick_params(axis='y',length=0);m.spines['left'].set_visible(False)
- m.set_axisbelow(True);m.grid(axis='x',lw=.55,color='#DFE1E6')
- for x,k,c in [(261,'B cells',P),(324,'Other labels','#C4CED9'),(404,'Unresolved',T)]:
-  bar(x,183,10,8,c);t(x+14,183,k,8.8,ha='left')
- m=ax(281,198,142,80)
- assert np.allclose(ln.sum(axis=1),100)
- for i,(res,q) in enumerate(ln.iterrows()):
-  y=2-i
-  m.barh(y,q.B,height=.60,color=P)
-  m.barh(y,100-q.B-q.Unresolved,left=q.B,height=.60,color='#C4CED9')
-  m.barh(y,q.Unresolved,left=100-q.Unresolved,height=.60,color=T)
-  t(451,198+(i+.55)*80/3.1,f'{q.Unresolved:.2f}%',9,True)
- m.set(xlim=(0,100),ylim=(-.55,2.55),yticks=[0,1,2],yticklabels=['2.0','1.5','1.0'],xticks=[0,25,50,75,100],ylabel='Resolution',xlabel='Cells (%)')
- m.tick_params(axis='y',length=0);m.spines['left'].set_visible(False)
- import h5py
- letter(3,315,'e');letter(237,315,'f')
- with h5py.File(bench/'runs/cortex6k_full/annot/adata_annotated.h5ad') as h:
-  x,y,v=[h['obs/'+k][:] for k in ['x_um','y_um','total_counts']]
- assert (v<130).sum()==5092 and len(v)==178531
- m=ax(6,325,222,178);m.set_aspect('equal');m.axis('off')
- for idx,c,sz in [(v>=130,'#BBC6D1',.42),(v<130,P,1.15)]:
-  m.scatter(x[idx],y[idx],c=c,s=sz,lw=0,rasterized=True)
- m.margins(.01)
- m.plot([min(x)+50,min(x)+2050],[min(y)+150]*2,c='black',lw=1.7)
- m.text(min(x)+1050,min(y)+350,'2 mm',ha='center',fontsize=8.5,bbox=dict(fc='white',alpha=.85,ec='none',pad=.5))
- for xx,cc,lab in [(16,P,'Excluded (5,092)'),(119,G,'Kept (173,439)')]:
-  dot(xx,517,cc);t(xx+8,517,lab,8.8,ha='left')
- t(388,316,'Minimum counts per cell',9.5,True)
- for j,k in enumerate(['50','100','130']):
-  xx=327+j*60;t(xx,334,k,9.5,True);t(xx,350,f"{qc['cells'][k]:,}",9)
- t(294,350,'Cells',9,True,'right')
- cmap=LinearSegmentedColormap.from_list('delta',['#5BC0B3','#FAF8FA','#B87FC2'])
- order=sorted([k for k in qc['pct']['100'] if any(q[k]>0 for q in qc['pct'].values())],key=lambda k:-qc['pct']['100'][k])
- for i,n in enumerate(order):
-  yy=367+13.3*i
-  t(294,yy,{'SmoothMuscle_Pericyte':'SMC/pericyte','T_NK':'T/NK'}.get(n,n),8.6,False,'right')
-  for j,k in enumerate(['50','100','130']):
-   z=qc['pct'][k][n];xx=327+j*60
-   bar(xx-29,yy,58,12.6,cmap(.5+(z-qc['pct']['100'][n])/7))
-   t(xx,yy,f'{z:.2f}',8.6)
- print(len(order))
- m=ax(319,517,99,7);m.imshow([np.linspace(0,1,100)],aspect='auto',cmap=cmap);m.axis('off')
- t(309,520,'−3.5',8.5,ha='right');t(425,520,'+3.5 pp',8.5,ha='left')
- save(4)
+ import runpy,shutil
+ sub=Path(__file__).resolve().parent/'figure4'
+ runpy.run_path(str(sub/'figure4.py'),run_name='__main__')
+ for ext in ('png','svg','pdf'):
+  shutil.copyfile(sub/'figures'/f'Figure4.{ext}',out/f'Figure4.{ext}')
 def five():
  from itertools import groupby
  start(438);a.set_ylim(410,-28);letter(3,-17,'a')

@@ -7,7 +7,7 @@ paths=set()
 def record(event,args):
  if event!='open' or not isinstance(args[0],str) or args[1] and 'w' in args[1]:return
  p=Path(args[0]).absolute()
- if p.suffix.lower() in {'.csv','.json','.h5ad','.png','.tsv','.npz','.h5','.parquet'} and p.is_relative_to(root) and not p.is_relative_to(base/'figures') and '.venv' not in p.parts:paths.add((script,p))
+ if (p.suffix.lower() in {'.csv','.json','.h5ad','.png','.tsv','.npz','.h5','.parquet'} or (p.suffix.lower()=='.gz' and Path(p.stem).suffix.lower() in {'.csv','.json','.tsv'})) and p.is_relative_to(root) and not p.is_relative_to(base/'figures') and not p.is_relative_to(base/'figure4'/'figures') and '.venv' not in p.parts:paths.add((script,p))
 sys.addaudithook(record)
 for script in ['fig1','draw','render']:
  runpy.run_path(script+'.py',run_name='__main__')

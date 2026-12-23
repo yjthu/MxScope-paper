@@ -93,32 +93,32 @@ agent.adjud.rule_changed,rule-arm verdicts changed by adjudication,0,0,1,bench/a
 agent.adjud.llm_changed,LLM-arm verdicts changed by adjudication,6,6,1,bench/agent/summary_final.json,"4 in repeat 1, 2 in repeat 2"
 agent.holdout.llm,"held-out 20 tasks, LLM arm auto pass",20,20,1,bench/agent/holdout_summary.json,"first pass, no manual override"
 agent.holdout.rules,"held-out 20 tasks, rule arm pass",1,1,1,bench/agent/holdout_summary.json,first pass
-agent.holdout.p,held-out paired exact McNemar p (exact value; earlier 4e-06 was 6-decimal rounding),3.8147e-06,3.8147e-06,1,benchmark_data/bench/agent/holdout_results.json recomputed,exact = 2*(1/2^19)
+agent.holdout.p,held-out paired exact McNemar p (exact value; earlier 4e-06 was 6-decimal rounding),3.8147e-06,3.8147e-06,1,_internal/bench/agent/holdout_results.json recomputed,exact = 2*(1/2^19)
 wtx.spatial.cells,WTx spatial case cells (2 FOVs),5522,5522,1,phase0/wtx_spatial_case.json,
 wtx.spatial.panck_pooled,WTx case pooled PanCK rho,0.7239,0.7239,1,phase0/wtx_spatial_case.json,2-FOV descriptive subset
 wtx.spatial.cd3_pooled,WTx case pooled CD3 rho,0.0684,0.0684,1,phase0/wtx_spatial_case.json,
 wtx.e2.median_rho,WTx 22-pair median rho,0.1041,0.1041,1,phase0/wtx_full_e2.json,
 wtx.cd3.rna_zero_frac,WTx case CD3 RNA zero fraction,0.672,0.672,1,phase0/wtx_spatial_case.json,
 wtx.moran.epithelial,WTx top Moran's I (Epithelial),0.6766,0.6766,1,platform/runs/breast_wtx_full_srv5/spatial/spatial_moran.csv,
-agent.holdout_en.llm,English translated holdout LLM pass,18,18,1,benchmark_data/bench/agent_en/holdout_en_summary.json,same 20 tasks translated; frozen rubric; one run
-agent.holdout_en.rules,English translated holdout rules pass,1,1,1,benchmark_data/bench/agent_en/holdout_en_summary.json,only H05
-agent.holdout_en.p_vr,English LLM vs rules exact McNemar p,1.5259e-05,1.5259e-05,1,benchmark_data/bench/agent_en/holdout_en_results.json,"b=17,c=0; summary rounds 1.5e-05"
-agent.crosslingual.agree,Same-task zh/en LLM agreement,18/20,18/20,1,benchmark_data/bench/agent_en/holdout_en_results.json vs ../agent/holdout_results.json,"both pass 18; zh-only 2 (H09,H18)"
+agent.holdout_en.llm,English translated holdout LLM pass,18,18,1,_internal/bench/agent_en/holdout_en_summary.json,same 20 tasks translated; frozen rubric; one run
+agent.holdout_en.rules,English translated holdout rules pass,1,1,1,_internal/bench/agent_en/holdout_en_summary.json,only H05
+agent.holdout_en.p_vr,English LLM vs rules exact McNemar p,1.5259e-05,1.5259e-05,1,_internal/bench/agent_en/holdout_en_results.json,"b=17,c=0; summary rounds 1.5e-05"
+agent.crosslingual.agree,Same-task zh/en LLM agreement,18/20,18/20,1,_internal/bench/agent_en/holdout_en_results.json vs ../agent/holdout_results.json,"both pass 18; zh-only 2 (H09,H18)"
 agent.crosslingual.p,Chinese vs English LLM exact paired McNemar p,0.5,0.5,1,same as above,"b=2,c=0"
-agent.holdout.tool_calls,Chinese holdout LLM tool calls,50,50,1,benchmark_data/bench/agent/holdout_results.json,41 read-only + 9 propose
-agent.holdout_en.tool_calls,English translated holdout LLM tool calls,58,58,1,benchmark_data/bench/agent_en/holdout_en_results.json,11 proposals
+agent.holdout.tool_calls,Chinese holdout LLM tool calls,50,50,1,_internal/bench/agent/holdout_results.json,41 read-only + 9 propose
+agent.holdout_en.tool_calls,English translated holdout LLM tool calls,58,58,1,_internal/bench/agent_en/holdout_en_results.json,11 proposals
 wtx.pairs_below_015,WTx RNA-protein pairs with rho<0.15,13,13,1,analysis/SpatialTrace_v3/figdata/fig3_wtx_rna_protein_pairs.csv,manuscript v1 had 10 (stale)
 ln.cluster8.margin,LN-6K cluster 8 marker score margin,0.0916,0.0916,1,platform/runs/lymph_node_6k_full/annot/cluster_scores.csv,"3.7009-3.6093; n=7,675"
-blind.adjudicated_oligo,Blinded/reference final oligodendrocyte after adjudication,3630,3630,1,benchmark_data/bench/blind/runs/blind_bm02/adjudicate/final_composition.csv; .../cortex6k_p10_r15i/adjudicate,934 unresolved assigned to oligodendrocytes
-blind.unresolved_before,Blind marker-stage Unresolved cells,934,934,1,benchmark_data/bench/blind/runs/blind_bm02/annot/celltype_counts.csv,before adjudication
+blind.adjudicated_oligo,Blinded/reference final oligodendrocyte after adjudication,3630,3630,1,_internal/bench/blind/runs/blind_bm02/adjudicate/final_composition.csv; .../cortex6k_p10_r15i/adjudicate,934 unresolved assigned to oligodendrocytes
+blind.unresolved_before,Blind marker-stage Unresolved cells,934,934,1,_internal/bench/blind/runs/blind_bm02/annot/celltype_counts.csv,before adjudication
 tests.full_pass,Final v1.0.0 test suite passed,607,607,1,platform pytest tests,1 skipped; after sample-defaults/contact fixes
 fig2.runs,Fig 2a evaluation runs,11,11,1,analysis/SpatialTrace_v3/figdata/fig2_gate_matrix.csv,11 checks x 11 runs
 fig2.checks,Fig 2a checks,11,11,1,same,"SAMPLE,COORD,SCHEMA,DEPTH,NEGCTRL,MIXED,TRANSFER,EXPECT,AREA,LOWDEPTH,STAB"
-independent_en.llm,Independent English holdout LLM pass,19,19,1,benchmark_data/bench/agent_independent_en/independent_en_summary.json,new 20 tasks; same model/tools/state; one run
+independent_en.llm,Independent English holdout LLM pass,19,19,1,_internal/bench/agent_independent_en/independent_en_summary.json,new 20 tasks; same model/tools/state; one run
 independent_en.rules,Independent English holdout rules pass,0,0,1,same,rules baseline
 independent_en.p,Independent English LLM vs rules exact McNemar p,3.8147e-06,3.8147e-06,1,independent_en_results.json,"b=19,c=0; summary rounds to 4e-06"
 independent_en.tool_calls,Independent English LLM tool calls,55,55,1,independent_en_summary.json,8 pending proposals; runner upper median 6.3 s; Supplementary Figure S6A conventional median 6.0 s
 independent_en.fail,Independent English agent failures,1 (IE02),1,1,independent_en_results.json,content correct; frozen first regex expected prove/mean/imply; missed noun proof + em dash; score unchanged
-en_translation.llm,English translation check LLM pass,18,18,1,benchmark_data/bench/agent_en/holdout_en_summary.json,frozen 18/20; unchanged
+en_translation.llm,English translation check LLM pass,18,18,1,_internal/bench/agent_en/holdout_en_summary.json,frozen 18/20; unchanged
 en_translation.agree,ZH vs EN same-task agreement,18,18,1,holdout_en_results.json vs holdout_results.json,H09/H18
 four_set.unique_tasks,Unique tasks across four sets (doubled translation instances excluded),80,80,1,design: 40 dev + 20 ZH holdout + 20 independent EN,100 task instances including 20 translations
