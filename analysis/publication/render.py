@@ -5,7 +5,7 @@ for i,k in [('f','e')]:srcs[3,i]=srcs[3,k]
 srcs[4,'a']='platform/runs_joint/2a71cf941c52/joint_summary.json'
 srcs[5,'c']=srcs[5,'a']+' + '+srcs[5,'b']
 for a in 'de':srcs[5,a]='benchmark_data/phase0/f5_negative_control_injection.json'
-for a in 'abcd':srcs[6,a]='benchmark_data/agent/holdout_results.json + benchmark_data/agent_en/holdout_en_results.json + benchmark_data/agent_independent_en/independent_en_results.json'
+for a in 'abc':srcs[6,a]='benchmark_data/agent/holdout_results.json + benchmark_data/agent_en/holdout_en_results.json + benchmark_data/agent_independent_en/independent_en_results.json'
 for n,k,_,v,win in sources:srcs[n,k]=v
 rows=[]
 for n,k in sorted(srcs):
