@@ -8,7 +8,6 @@ from matplotlib.colors import LinearSegmentedColormap
 import numpy as np,pandas as pd
 base=Path(__file__).resolve().parent
 out=base/'figures';out.mkdir(exist_ok=True)
-root=base.parents[2]; bench=root/'benchmark_data'
 data=base/'figdata'
 def read(p):return json.loads(p.read_text('utf8'))
 gap=read(data/'stability.json')
@@ -33,7 +32,7 @@ def four():
  for x,n in [(64,'Rank flip'),(113,'Presence'),(167,'Degraded'),(228,'Range (pp)'),(350,'Baseline'),(397,'Subsampled'),(447,'Two-axis')]:t(x,15,n,8.7,True)
  for i,k in enumerate(['6K','WTx','D4','Lung5','LN-6K']):
   y=38+i*20;line(6,y+10,266,y+10);line(286,y+10,476,y+10)
-  t(35,y,k,9,True,'right');t(321,y,k,9,True,'right')
+  label='WTX' if k=='WTx' else k; t(35,y,label,9,True,'right');t(321,y,label,9,True,'right')
   events=[e['type'] for e in sv[k]['events']] if i<4 else ['annotation_degraded']
   for x,n in zip([64,113,167],['rank_flip','presence_flip','annotation_degraded']):
    dot(x,y,P if n in events else '#D7DCE0','o',65 if n in events else 12)

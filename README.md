@@ -2,20 +2,21 @@
 
 Clean, GitHub-sized package for regenerating the publication figures of
 **MxScope: an AI-assisted platform for automated, self-auditing analysis of CosMx spatial
-transcriptomics** (v1.0.0, publication revision). It contains the plotting code and the small
-processed inputs — **no internal audit logs, no benchmark dumps, no manuscript/Word/PDF files
-and no QA reports**.
+transcriptomics** (v1.0.0, Briefings in Bioinformatics final version). It contains the
+plotting code and the small processed inputs — **no internal audit logs, no benchmark dumps,
+no manuscript/Word/PDF files and no QA reports**.
 
 ## What is included
 
 | Path | Purpose |
 |---|---|
 | `analysis/publication/fig1.py` | Figure 1 |
-| `analysis/publication/draw.py`, `primitives.py`, `cards.py`, `render.py` | Figures 2–5 and Supplementary Figures S1–S6 |
-| `analysis/publication/figure4/` | Self-contained Figure 4 A–I generator (`figure4.py`), its six fixed `figdata/` inputs and threshold/spatial-bin CSV summaries; called by `draw.py` via `runpy` |
-| `analysis/publication/TOC/render.py` | Graphical Abstract (`TOC/Graphical_TOC.*`, 50 × 60 mm) |
-| `analysis/publication/rebuild.py` | Runs the three generators and records opened inputs to `Inputs.csv` |
-| `analysis/publication/figdata/`, `TOC/data/` | Small figure-input CSVs (markers, pairs, gates, ledger extracts) |
+| `analysis/publication/draw.py`, `primitives.py`, `cards.py`, `render.py` | Figures 2 and 5 and Supplementary Figures S1–S6 |
+| `analysis/publication/Figure3/` | BiB final Figure 3 generator (`render.py`), its small fixed `figdata/` inputs and `gap.json` |
+| `analysis/publication/Figure4/` | BiB final Figure 4 A–I generator (`render.py`), six fixed `figdata/` inputs and threshold/spatial-bin CSV summaries |
+| `analysis/publication/GA/` | BiB Graphical Abstract generator (`render.py` + `data/`; outputs `graphical_abstract.{pdf,png,svg,tif}`) |
+| `analysis/publication/rebuild.py` | Runs all generators and records opened inputs to `Inputs.csv` |
+| `analysis/publication/figdata/`, `Figure3/figdata/`, `Figure4/figdata/`, `GA/data/` | Small figure-input CSVs/JSON (markers, pairs, gates, ledger extracts) |
 | `benchmark_data/` | Small saved evaluation summaries, phase-0 JSON summaries and per-run CSVs/PNGs required by the scripts |
 | `platform/runs*` | Small processed result tables/PNGs required by the scripts |
 | `INPUTS_MANIFEST.csv` | Every expected input with bytes, SHA-256 and whether it is included |
@@ -23,37 +24,39 @@ and no QA reports**.
 
 ## Datasets covered
 
-The manuscript analyses **five public CosMx datasets** (6K human cortex, WTx human breast with
+The manuscript analyses **five public CosMx datasets** (6K human cortex, WTX human breast with
 protein, D4 mouse colon, Lung5_Rep1 1K lung and LN-6K human lymph node), two kidney-tumour
 samples (naturally degraded examples), and saved agent-evaluation records. The repository
-covers all of them. WTx is not missing: its figure inputs are shipped as small fixed tables;
+covers all of them. WTX is not missing: its figure inputs are shipped as small fixed tables;
 only four large processed `.h5ad` objects from the 6K cortex dataset are omitted because of
 GitHub file-size limits (see "Full 12-figure rebuild" below).
 
 | Dataset | Shown in | How it is represented here |
 |---|---|---|
-| 6K human cortex (392 FOVs, 188,686 input cells) | Fig 2A,C,D; Fig 3A,B,E; Fig 4C–I; Fig S5 | `analysis/publication/figure4/figdata/` (six fixed Figure 4 summary inputs), summary fields in `gapfill_20261219.json`, and the cortex `.h5ad` objects to supply separately |
-| WTx human breast + protein (108 FOVs, 152,451 cells) | Fig 1B; Fig 3A,C,D; Fig 4A,B; Graphical Abstract; Fig S3 (protein); Fig S4 (paired) | `analysis/publication/figdata/fig3_wtx_spatial_markers.csv` (FOV 132/133 cells), `fig3_wtx_rna_protein_pairs.csv` (22 RNA–protein pairs), `platform/runs_protein/**`, `platform/runs_joint/**`, `gapfill_20261219.json` |
+| 6K human cortex (392 FOVs, 188,686 input cells) | Fig 2A,C,D; Fig 3A,B,E; Fig 4C–I; Fig S5 | `analysis/publication/Figure4/figdata/` (six fixed Figure 4 summary inputs), summary fields in `gapfill_20261219.json`, and the cortex `.h5ad` objects to supply separately |
+| WTX human breast + protein (108 FOVs, 152,451 cells) | Fig 1B; Fig 3A,C,D; Fig 4A,B; Graphical Abstract; Fig S3 (protein); Fig S4 (paired) | `analysis/publication/Figure3/figdata/fig3_wtx_spatial_markers.csv` (FOV 132/133 cells), `fig3_wtx_rna_protein_pairs.csv` (22 RNA–protein pairs), `platform/runs_protein/**`, `platform/runs_joint/**`, `gapfill_20261219.json` |
 | LN-6K human lymph node (40 FOVs, 184,994 cells) | Fig 2A,B; Fig 3A,B; Fig 4A,B,D; Fig S1 | `platform/runs/lymph_node_6k_full/**`, `fig2_gate_matrix.csv`, `table1_datasets.csv` |
 | D4 mouse colon (10 samples, 133,327 cells) | Fig 3A; Fig 4A,B; Fig S2M | `table1_datasets.csv`, `gapfill_20261219.json`, `benchmark_data/runs/d4_mc3_P1/**` |
 | Lung5_Rep1 1K lung (30 FOVs, 100,292 cells) | Fig 3A; Fig 4A,B | `table1_datasets.csv`, `gapfill_20261219.json` |
 | Kidney-tumour samples (2) | Fig 2A; Fig S5D,E | `fig2_gate_matrix.csv`, `benchmark_data/phase0/f5_negative_control_injection.json` |
 | Agent task sets (development, Chinese, English, independent English) | Fig 5; Fig S6 | `benchmark_data/agent/**`, `benchmark_data/agent_en/**`, `benchmark_data/agent_independent_en/**` |
 
-`fig1.py` (Fig 1B) and `TOC/render.py` (Graphical Abstract) both read the WTx FOV tables under
-`analysis/publication/figdata/`; `draw.py` reads the WTx pair/marker tables plus the protein and
-paired-run outputs for Fig 3C,D, and calls `analysis/publication/figure4/figure4.py` for
-Figure 4 A–I (small fixed inputs in `figure4/figdata/`). Supplementary Figures S1–S6 are
-replotted from the `platform/runs*` and `benchmark_data/` outputs listed in
-`Panel_sources.csv`.
+`fig1.py` (Fig 1B) reads the WTX marker table under `analysis/publication/figdata/`; the
+BiB Figure 3/Figure 4/Graphical Abstract generators (`analysis/publication/Figure3/render.py`,
+`Figure4/render.py`, `GA/render.py`) are self-contained and read their own fixed inputs.
+`draw.py` (Fig 2, 5) reads the small tables plus processed benchmark/platform outputs; the
+Supplementary Figures S1–S6 are replotted from the `platform/runs*` and `benchmark_data/`
+outputs listed in `Panel_sources.csv`.
 
-
-Scoring evaluates the specified facts and actions; response language was not scored separately. Archived task wording and results from before the natural-language prompt update are under `benchmark_data/_archive/agent_pre_humanized_20261223/`.
+Scoring evaluates the specified facts and actions; response language was not scored separately.
+Archived task wording and results from before the natural-language prompt update are under
+`benchmark_data/_archive/agent_pre_humanized_20261223/`.
 
 ## Requirements
 
-- Python 3.11+ (validated with the pinned set in `requirements.txt`: numpy, pandas,
-  matplotlib, scipy, h5py, pillow; `pip install -r requirements.txt`).
+- Python 3.11+ (validated with the pinned set in `requirements.txt`: numpy 2.5.5, pandas
+  3.1.2, matplotlib 3.11.2, scipy 1.18.1, h5py 3.16.0, pymupdf 2.2, pillow 13.0.0;
+  `pip install -r requirements.txt`).
 - Arial installed and visible to Matplotlib.
 - No network access or API key is required.
 
@@ -65,10 +68,14 @@ python check_inputs.py
 
 # Works without the large objects:
 python analysis/publication/fig1.py
-python analysis/publication/TOC/render.py
+python analysis/publication/Figure3/render.py
+python analysis/publication/Figure4/render.py
+python analysis/publication/GA/render.py
 ```
 
-Outputs are written to `analysis/publication/figures/` and `analysis/publication/TOC/`.
+Outputs are written to `analysis/publication/figures/` (Figures 1, 2, 5, S1–S6),
+`analysis/publication/Figure3/figures/`, `analysis/publication/Figure4/figures/` and
+`analysis/publication/GA/`.
 
 ## Full 12-figure rebuild
 
@@ -95,10 +102,11 @@ dataset (6,278 genes + 344 controls; 392 FOVs, 188,686 input cells). How to rege
 All runs use `random_seed = 0`, annotation by marker scoring with CellTypist transfer and
 adjudication defaults (`species = human`, `tissue = brain`). `draw.py` reads the
 `cortex6k_full_r20` object for Figure 2C,D; `cards.py` via `render.py` reads the two 10-FOV
-objects (same 5,757 cells at resolutions 1.5 and 0.8) for Supplementary Figure S5. Figure 4
-A–I is generated from the fixed small tables under `analysis/publication/figure4/figdata/`
-and does not require any `.h5ad` object.
-Place them at the following paths (the original sizes and checksums are listed for verification):
+objects (same 5,757 cells at resolutions 1.5 and 0.8) for Supplementary Figure S5. Figure 3,
+Figure 4 A–I and the Graphical Abstract are generated from the fixed small tables under
+`analysis/publication/Figure3/`, `Figure4/` and `GA/` and do not require any `.h5ad` object.
+Place the four objects at the following paths (the original sizes and checksums are listed for
+verification):
 
 | Expected path | Size | SHA-256 |
 |---|---:|---|
@@ -116,7 +124,8 @@ python check_inputs.py
 
 `rebuild.py` regenerates Figures 1–5, Supplementary Figures S1–S6 and the Graphical Abstract
 as PNG/PDF/SVG (plus TIFF for the Graphical Abstract) and writes the resolved input list to
-`analysis/publication/Inputs.csv`.
+`analysis/publication/Inputs.csv`. It resets Matplotlib rcParams before each generator so
+panel scripts see the same state as standalone runs.
 
 ## Scope and licenses
 

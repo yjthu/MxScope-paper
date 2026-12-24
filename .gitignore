@@ -1,8 +1,10 @@
 __pycache__/
 *.pyc
 analysis/publication/figures/
-analysis/publication/figure4/figures/
-analysis/publication/TOC/Graphical_TOC.*
+analysis/publication/Figure3/figures/
+analysis/publication/Figure4/figures/
+analysis/publication/GA/graphical_abstract.*
+analysis/publication/GA/check.png
 analysis/publication/Inputs.csv
 # large processed objects supplied separately
 benchmark_data/runs/**/adata_annotated.h5ad
